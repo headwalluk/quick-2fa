@@ -88,13 +88,13 @@ printf(
 echo '</fieldset></td></tr>';
 
 printf(
-	'<tr id="protected-roles-row" style="%s"><th scope="row"><label for="quick2fa_protected_roles">%s</label></th><td>',
-	$const_mode_roles !== $mode ? 'display:none;' : '',
+	'<tr id="protected-roles-row" class="%s"><th scope="row"><label for="quick2fa_protected_roles">%s</label></th><td>',
+	$const_mode_roles !== $mode ? 'hidden' : '',
 	esc_html__( 'Protected Roles', 'quick-2fa' )
 );
 
 printf(
-	'<select name="%s[]" id="quick2fa_protected_roles" multiple="multiple" style="width: 25em;">',
+	'<select name="%s[]" id="quick2fa_protected_roles" multiple="multiple" class="regular-text">',
 	esc_attr( $const_option_protected_roles )
 );
 

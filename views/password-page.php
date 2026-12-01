@@ -109,7 +109,7 @@ printf(
 
 echo '</form>';
 
-echo '<form method="post" action="" style="text-align: center; margin-top: 20px;">';
+echo '<form method="post" action="" class="quick-2fa-remind-later">';
 wp_nonce_field( 'quick2fa_remind_later' );
 printf(
 	'<button type="submit" name="q2fa_remind_later" class="button button-secondary">%s</button>',

@@ -1,0 +1,15 @@
+/**
+ * Quick 2FA: lock-status column on the users list screen.
+ */
+
+.quick-2fa-lock-status-locked {
+	color: #d63638;
+}
+
+.quick-2fa-lock-status-unlocked {
+	color: #00a32a;
+}
+
+.quick-2fa-lock-status-unknown {
+	color: #dcdcde;
+}

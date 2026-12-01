@@ -37,6 +37,12 @@
     background: none;
 }
 
+/* "Remind Me Later" form below the password form */
+.login form.quick-2fa-remind-later {
+    margin-block-start: 20px;
+    text-align: center;
+}
+
 .login form.simple {
     background: unset;
     border: none;

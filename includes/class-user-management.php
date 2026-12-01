@@ -76,12 +76,12 @@ class User_Management {
 			$locked_until_raw = get_user_meta( $user_id, META_LOCKED_UNTIL, true );
 			$locked_until     = is_numeric( $locked_until_raw ) ? (int) min( (float) $locked_until_raw, PHP_INT_MAX ) : 0;
 			$tooltip          = $this->format_lockout_expiry( $locked_until );
-			$markup           = sprintf( '<span class="dashicons dashicons-lock" style="color: #d63638;" title="%s"></span>', esc_attr( $tooltip ) );
+			$markup           = sprintf( '<span class="dashicons dashicons-lock quick-2fa-lock-status-locked" title="%s"></span>', esc_attr( $tooltip ) );
 		} elseif ( 'unlocked' === $status ) {
-			$markup = '<span class="dashicons dashicons-yes-alt" style="color: #00a32a;" title="' . esc_attr__( 'Not locked out', 'quick-2fa' ) . '"></span>';
+			$markup = '<span class="dashicons dashicons-yes-alt quick-2fa-lock-status-unlocked" title="' . esc_attr__( 'Not locked out', 'quick-2fa' ) . '"></span>';
 		} else {
 			// Unrecognised status.
-			$markup = '<span style="color: #dcdcde;">—</span>';
+			$markup = '<span class="quick-2fa-lock-status-unknown">—</span>';
 		}
 
 		return $markup;
@@ -622,6 +622,25 @@ class User_Management {
 		wp_enqueue_style(
 			'quick-2fa-profile',
 			QUICK_2FA_URL . 'assets/css/admin-profile.css',
+			array(),
+			QUICK_2FA_VERSION
+		);
+	}
+
+	/**
+	 * Enqueue the lock-status column styles on the users list screen.
+	 *
+	 * @since 1.9.2
+	 * @param mixed $hook Current admin page hook.
+	 */
+	public function enqueue_users_styles( mixed $hook ): void {
+		if ( 'users.php' !== $hook ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'quick-2fa-users',
+			QUICK_2FA_URL . 'assets/css/admin-users.css',
 			array(),
 			QUICK_2FA_VERSION
 		);

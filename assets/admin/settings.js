@@ -17,11 +17,7 @@
 
 		// Show/hide protected roles field based on selected mode.
 		$('input[name="' + quick2faSettings.optionMode + '"]').on('change', function() {
-			if ($(this).val() === quick2faSettings.modeRoles) {
-				$('#protected-roles-row').show();
-			} else {
-				$('#protected-roles-row').hide();
-			}
+			$('#protected-roles-row').toggleClass('hidden', $(this).val() !== quick2faSettings.modeRoles);
 		});
 	});
 })(jQuery);

@@ -114,6 +114,7 @@ class Plugin {
 		add_action( 'admin_action_quick2fa_lock', array( $this->user_management, 'handle_lock_user' ) );
 		add_action( 'admin_action_quick2fa_unlock', array( $this->user_management, 'handle_unlock_user' ) );
 		add_action( 'admin_notices', array( $this->user_management, 'render_queued_notice' ) );
+		add_action( 'admin_enqueue_scripts', array( $this->user_management, 'enqueue_users_styles' ) );
 
 		// User profile screen: security section and device revocation.
 		add_action( 'show_user_profile', array( $this->user_management, 'render_profile_section' ) );
