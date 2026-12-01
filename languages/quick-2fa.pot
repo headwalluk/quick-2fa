@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Quick 2FA 1.9.1\n"
+"Project-Id-Version: Quick 2FA 1.9.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quick-2fa\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T06:41:22+00:00\n"
+"POT-Creation-Date: 2026-12-01T12:28:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: quick-2fa\n"
@@ -225,63 +225,63 @@ msgstr[1] ""
 msgid "That password is too long. Please choose a shorter one."
 msgstr ""
 
-#: includes/class-plugin.php:371
+#: includes/class-plugin.php:372
 msgid "Your account has been locked. Please contact your site administrator."
 msgstr ""
 
 #. translators: %s: Time remaining until unlock
-#: includes/class-plugin.php:375
+#: includes/class-plugin.php:376
 #, php-format
 msgid "Your account has been locked. Please try again in %s."
 msgstr ""
 
-#: includes/class-plugin.php:403
-#: includes/class-plugin.php:706
+#: includes/class-plugin.php:404
+#: includes/class-plugin.php:707
 msgid "Account Locked"
 msgstr ""
 
-#: includes/class-plugin.php:559
+#: includes/class-plugin.php:560
 msgid "Invalid action"
 msgstr ""
 
-#: includes/class-plugin.php:559
-#: includes/class-plugin.php:609
-#: includes/class-plugin.php:692
+#: includes/class-plugin.php:560
+#: includes/class-plugin.php:610
+#: includes/class-plugin.php:693
 msgctxt "error page title"
 msgid "Error"
 msgstr ""
 
-#: includes/class-plugin.php:608
-#: includes/class-plugin.php:691
+#: includes/class-plugin.php:609
+#: includes/class-plugin.php:692
 msgid "Your user account could not be loaded. Please sign in again."
 msgstr ""
 
-#: includes/class-plugin.php:619
-#: includes/class-plugin.php:641
-#: includes/class-plugin.php:728
-#: includes/class-plugin.php:741
+#: includes/class-plugin.php:620
+#: includes/class-plugin.php:642
+#: includes/class-plugin.php:729
+#: includes/class-plugin.php:742
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/class-plugin.php:624
+#: includes/class-plugin.php:625
 msgid "Please enter the verification code."
 msgstr ""
 
-#: includes/class-plugin.php:648
+#: includes/class-plugin.php:649
 msgid "A new verification code has been sent to your email."
 msgstr ""
 
 #. translators: %s is the plugin name, Quick 2FA
-#: includes/class-plugin.php:772
+#: includes/class-plugin.php:773
 #, php-format
 msgid "%s is currently disabled."
 msgstr ""
 
-#: includes/class-plugin.php:773
+#: includes/class-plugin.php:774
 msgid "Your admin area is not protected by two-factor authentication."
 msgstr ""
 
-#: includes/class-plugin.php:775
+#: includes/class-plugin.php:776
 msgid "Enable 2FA"
 msgstr ""
 
@@ -324,15 +324,15 @@ msgstr ""
 
 #: includes/class-user-management.php:295
 #: includes/class-user-management.php:375
-#: includes/class-user-management.php:642
-#: includes/class-user-management.php:683
+#: includes/class-user-management.php:661
+#: includes/class-user-management.php:702
 msgid "Security check failed."
 msgstr ""
 
 #: includes/class-user-management.php:299
 #: includes/class-user-management.php:379
-#: includes/class-user-management.php:646
-#: includes/class-user-management.php:687
+#: includes/class-user-management.php:665
+#: includes/class-user-management.php:706
 msgid "You do not have permission to perform this action."
 msgstr ""
 
@@ -342,8 +342,8 @@ msgstr ""
 
 #: includes/class-user-management.php:308
 #: includes/class-user-management.php:384
-#: includes/class-user-management.php:651
-#: includes/class-user-management.php:692
+#: includes/class-user-management.php:670
+#: includes/class-user-management.php:711
 msgid "Invalid user."
 msgstr ""
 
@@ -393,16 +393,16 @@ msgstr ""
 msgid "Locked out until %s"
 msgstr ""
 
-#: includes/class-user-management.php:664
+#: includes/class-user-management.php:683
 msgid "The trusted device has been revoked."
 msgstr ""
 
-#: includes/class-user-management.php:666
+#: includes/class-user-management.php:685
 msgid "The trusted device could not be revoked, or had already been removed. Check the list and try again."
 msgstr ""
 
 #. translators: %d: number of trusted devices revoked
-#: includes/class-user-management.php:711
+#: includes/class-user-management.php:730
 #, php-format
 msgid "%d trusted device has been revoked."
 msgid_plural "%d trusted devices have been revoked."

@@ -61,52 +61,52 @@ msgstr "No se ha podido enviar el correo electrónico de verificación. Ponte en
 msgid "Please enter a password."
 msgstr "Introduce una contraseña, por favor."
 
-#: includes/class-plugin.php:371
+#: includes/class-plugin.php:372
 msgid "Your account has been locked. Please contact your site administrator."
 msgstr "Tu cuenta ha sido bloqueada. Ponte en contacto con el administrador del sitio."
 
 #. translators: %s: Time remaining until unlock
-#: includes/class-plugin.php:375
+#: includes/class-plugin.php:376
 #, php-format
 msgid "Your account has been locked. Please try again in %s."
 msgstr "Tu cuenta ha sido bloqueada. Inténtalo de nuevo en %s."
 
-#: includes/class-plugin.php:403
-#: includes/class-plugin.php:706
+#: includes/class-plugin.php:404
+#: includes/class-plugin.php:707
 msgid "Account Locked"
 msgstr "Cuenta bloqueada"
 
-#: includes/class-plugin.php:559
+#: includes/class-plugin.php:560
 msgid "Invalid action"
 msgstr "Acción no válida"
 
-#: includes/class-plugin.php:559
-#: includes/class-plugin.php:609
-#: includes/class-plugin.php:692
+#: includes/class-plugin.php:560
+#: includes/class-plugin.php:610
+#: includes/class-plugin.php:693
 msgctxt "error page title"
 msgid "Error"
 msgstr "Error"
 
-#: includes/class-plugin.php:619
-#: includes/class-plugin.php:641
-#: includes/class-plugin.php:728
-#: includes/class-plugin.php:741
+#: includes/class-plugin.php:620
+#: includes/class-plugin.php:642
+#: includes/class-plugin.php:729
+#: includes/class-plugin.php:742
 msgid "Security check failed. Please try again."
 msgstr "La comprobación de seguridad ha fallado. Inténtalo de nuevo."
 
-#: includes/class-plugin.php:624
+#: includes/class-plugin.php:625
 msgid "Please enter the verification code."
 msgstr "Introduce el código de verificación."
 
-#: includes/class-plugin.php:648
+#: includes/class-plugin.php:649
 msgid "A new verification code has been sent to your email."
 msgstr "Se te ha enviado un nuevo código de verificación a tu correo electrónico."
 
-#: includes/class-plugin.php:773
+#: includes/class-plugin.php:774
 msgid "Your admin area is not protected by two-factor authentication."
 msgstr "Tu área de administración no está protegida mediante autenticación de dos factores."
 
-#: includes/class-plugin.php:775
+#: includes/class-plugin.php:776
 msgid "Enable 2FA"
 msgstr "Activar la autenticación de dos factores"
 
@@ -143,15 +143,15 @@ msgstr "Bloquear"
 
 #: includes/class-user-management.php:295
 #: includes/class-user-management.php:375
-#: includes/class-user-management.php:642
-#: includes/class-user-management.php:683
+#: includes/class-user-management.php:661
+#: includes/class-user-management.php:702
 msgid "Security check failed."
 msgstr "La comprobación de seguridad ha fallado."
 
 #: includes/class-user-management.php:299
 #: includes/class-user-management.php:379
-#: includes/class-user-management.php:646
-#: includes/class-user-management.php:687
+#: includes/class-user-management.php:665
+#: includes/class-user-management.php:706
 msgid "You do not have permission to perform this action."
 msgstr "No tienes permiso para realizar esta acción."
 
@@ -161,8 +161,8 @@ msgstr "No puedes bloquear tu propia cuenta."
 
 #: includes/class-user-management.php:308
 #: includes/class-user-management.php:384
-#: includes/class-user-management.php:651
-#: includes/class-user-management.php:692
+#: includes/class-user-management.php:670
+#: includes/class-user-management.php:711
 msgid "Invalid user."
 msgstr "Usuario no válido."
 
@@ -520,8 +520,8 @@ msgid_plural "Password must be at least %d characters long."
 msgstr[0] "La contraseña debe tener una longitud mínima de %d caracteres."
 msgstr[1] "La contraseña debe tener al menos %d caracteres."
 
-#: includes/class-plugin.php:608
-#: includes/class-plugin.php:691
+#: includes/class-plugin.php:609
+#: includes/class-plugin.php:692
 msgid "Your user account could not be loaded. Please sign in again."
 msgstr "No se ha podido cargar tu cuenta de usuario. Vuelve a iniciar sesión."
 
@@ -597,7 +597,7 @@ msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr "https://headwall-hosting.com/a-web-guys-blog/"
 
 #. translators: %s is the plugin name, Quick 2FA
-#: includes/class-plugin.php:772
+#: includes/class-plugin.php:773
 #, php-format
 msgid "%s is currently disabled."
 msgstr "%s está desactivado actualmente."
@@ -784,16 +784,16 @@ msgstr "Se ha bloqueado el acceso del usuario %s, pero no se han podido cerrar t
 msgid "User %s could not be locked out, because the lock could not be saved, and their sessions could not all be ended. Please try again."
 msgstr "No se ha podido bloquear al usuario %s, ya que no se ha podido guardar el bloqueo y no se han podido cerrar todas sus sesiones. Inténtalo de nuevo."
 
-#: includes/class-user-management.php:664
+#: includes/class-user-management.php:683
 msgid "The trusted device has been revoked."
 msgstr "Se ha revocado el dispositivo de confianza."
 
-#: includes/class-user-management.php:666
+#: includes/class-user-management.php:685
 msgid "The trusted device could not be revoked, or had already been removed. Check the list and try again."
 msgstr "No se ha podido revocar el dispositivo de confianza, o bien ya se había eliminado. Comprueba la lista e inténtalo de nuevo."
 
 #. translators: %d: number of trusted devices revoked
-#: includes/class-user-management.php:711
+#: includes/class-user-management.php:730
 #, php-format
 msgid "%d trusted device has been revoked."
 msgid_plural "%d trusted devices have been revoked."

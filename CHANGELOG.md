@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.9.2] — 2026-12-01
+
 ### Changed
 
 - **No inline `style` attributes left in the plugin's markup.** The settings page, the password reminder page and the users table's lock-status column now style through classes. The lock-status colours come from a new stylesheet, `quick-2fa-users`, loaded only on the Users screen. Nothing looks different.
