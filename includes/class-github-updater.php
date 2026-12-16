@@ -333,12 +333,10 @@ class Github_Updater {
 			$result->downloaded    = 0;
 			$result->last_updated  = $release['published_at'] ?? '';
 			$result->download_link = $release['zip_url'];
+			$result->sections      = array( 'description' => $plugin_data['Description'] ?? '' );
 
 			if ( ! empty( $release['body'] ) ) {
-				$result->sections = array(
-					'description' => $plugin_data['Description'] ?? '',
-					'changelog'   => wp_kses_post( wpautop( $release['body'] ) ),
-				);
+				$result->sections['changelog'] = wp_kses_post( wpautop( $release['body'] ) );
 			}
 		}
 
