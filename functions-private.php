@@ -324,10 +324,9 @@ function get_return_url( int $user_id ): string {
  * Whether this request is core's theme/plugin editor loopback.
  *
  * After a PHP edit, core requests an admin URL carrying wp_scrape_key and
- * wp_scrape_nonce to check the site still loads. That loopback presents the
- * admin's auth cookie but WordPress's own User-Agent, so it looks like an
- * untrusted device; redirecting it makes core revert the edit with
- * "loopback_request_failed". The nonce is compared against the transient core
+ * wp_scrape_nonce to check the site still loads; redirecting that request
+ * makes core revert the edit with "loopback_request_failed". The nonce is
+ * compared against the transient core
  * itself sets, so bare query parameters cannot use this to bypass 2FA.
  *
  * @since 1.3.0
@@ -357,6 +356,7 @@ function is_editor_loopback_request(): bool {
  * See docs/how-it-works.md, "What bypasses 2FA".
  *
  * @since 1.0.0
+ * @since 1.10.0 MODE_DISABLED is no longer a skip; check_verification() handles it after the lock check.
  * @return bool True if 2FA should be skipped.
  */
 function should_skip_check(): bool {
@@ -381,8 +381,6 @@ function should_skip_check(): bool {
 		$skip_reason = 'user-switching';
 	} elseif ( is_editor_loopback_request() ) {
 		$skip_reason = 'editor-loopback';
-	} elseif ( MODE_DISABLED === Plugin::instance()->get_settings()->get_string( OPTION_MODE ) ) {
-		$skip_reason = 'mode-disabled';
 	} else {
 		// No skip condition matched; 2FA applies.
 	}

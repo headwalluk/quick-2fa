@@ -383,16 +383,17 @@ class Plugin {
 	}
 
 	/**
-	 * Check if user needs verification on admin access.
+	 * Enforce locks, then 2FA and the password reminder, on admin access.
 	 *
 	 * @since 1.0.0
+	 * @since 1.10.0 Enforces locks while the mode is disabled.
 	 */
 	public function check_verification(): void {
 		if ( should_skip_check() ) {
 			return;
 		}
 
-		// Lockout applies to ALL users regardless of 2FA settings.
+		// Locks apply to every user in every mode, MODE_DISABLED included.
 		$user_id = get_current_user_id();
 
 		if ( $user_id ) {
@@ -410,7 +411,9 @@ class Plugin {
 
 		// Both redirect helpers exit(), so at most one of these runs and nothing
 		// follows the chain.
-		if ( $this->user_needs_verification() ) {
+		if ( MODE_DISABLED === $this->get_settings()->get_string( OPTION_MODE ) ) {
+			// 2FA is off: no verification and no password reminder.
+		} elseif ( $this->user_needs_verification() ) {
 			$this->redirect_to_verification();
 		} elseif ( $this->user_needs_password_reminder() ) {
 			$this->redirect_to_password_reminder();
