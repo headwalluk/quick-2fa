@@ -20,6 +20,7 @@
  * @var int    $trusted_device_expiry               Trusted device expiry in days
  * @var int    $lockout_duration                    Account lockout duration in minutes
  * @var array  $all_roles                           All WordPress roles
+ * @var array  $field_bounds                        Each numeric field's 'min' and 'max', keyed like the value variables
  * @var string $const_settings_group                SETTINGS_GROUP constant value
  * @var string $const_option_mode                   OPTION_MODE constant value
  * @var string $const_option_protected_roles        OPTION_PROTECTED_ROLES constant value
@@ -113,48 +114,93 @@ printf(
 );
 
 printf(
-	'<tr><th scope="row"><label for="quick2fa_verification_period">%s</label></th><td><input type="number" name="%s" id="quick2fa_verification_period" value="%s" min="1" max="365" class="small-text"> %s<p class="description">%s</p></td></tr>',
+	'<tr><th scope="row"><label for="quick2fa_verification_period">%s</label></th><td><input type="number" name="%s" id="quick2fa_verification_period" value="%s" min="%d" max="%d" class="small-text"> %s<p class="description">%s</p></td></tr>',
 	esc_html__( 'Verification Period', 'quick-2fa' ),
 	esc_attr( $const_option_verification_period ),
 	esc_attr( $verification_period ),
+	(int) $field_bounds['verification_period']['min'],
+	(int) $field_bounds['verification_period']['max'],
 	esc_html_x( 'days', 'unit suffix after a number input', 'quick-2fa' ),
-	esc_html__( 'How long a verification trusts the device when "Trust this device" is left unticked (1-365 days). Not used when trusted devices are disabled.', 'quick-2fa' )
+	esc_html(
+		sprintf(
+			/* translators: %1$d and %2$d are the shortest and longest period in days */
+			__( 'How long a verification trusts the device when "Trust this device" is left unticked (%1$d-%2$d days). Not used when trusted devices are disabled.', 'quick-2fa' ),
+			$field_bounds['verification_period']['min'],
+			$field_bounds['verification_period']['max']
+		)
+	)
 );
 
 printf(
-	'<tr><th scope="row"><label for="quick2fa_code_length">%s</label></th><td><input type="number" name="%s" id="quick2fa_code_length" value="%s" min="4" max="8" class="small-text"> %s<p class="description">%s</p></td></tr>',
+	'<tr><th scope="row"><label for="quick2fa_code_length">%s</label></th><td><input type="number" name="%s" id="quick2fa_code_length" value="%s" min="%d" max="%d" class="small-text"> %s<p class="description">%s</p></td></tr>',
 	esc_html__( 'Code Length', 'quick-2fa' ),
 	esc_attr( $const_option_code_length ),
 	esc_attr( $code_length ),
+	(int) $field_bounds['code_length']['min'],
+	(int) $field_bounds['code_length']['max'],
 	esc_html_x( 'digits', 'unit suffix after a number input', 'quick-2fa' ),
-	esc_html__( 'Length of the verification code (4-8 digits).', 'quick-2fa' )
+	esc_html(
+		sprintf(
+			/* translators: %1$d and %2$d are the shortest and longest code length in digits */
+			__( 'Length of the verification code (%1$d-%2$d digits).', 'quick-2fa' ),
+			$field_bounds['code_length']['min'],
+			$field_bounds['code_length']['max']
+		)
+	)
 );
 
 printf(
-	'<tr><th scope="row"><label for="quick2fa_code_expiry">%s</label></th><td><input type="number" name="%s" id="quick2fa_code_expiry" value="%s" min="5" max="60" class="small-text"> %s<p class="description">%s</p></td></tr>',
+	'<tr><th scope="row"><label for="quick2fa_code_expiry">%s</label></th><td><input type="number" name="%s" id="quick2fa_code_expiry" value="%s" min="%d" max="%d" class="small-text"> %s<p class="description">%s</p></td></tr>',
 	esc_html__( 'Code Expiry', 'quick-2fa' ),
 	esc_attr( $const_option_code_expiry ),
 	esc_attr( $code_expiry ),
+	(int) $field_bounds['code_expiry']['min'],
+	(int) $field_bounds['code_expiry']['max'],
 	esc_html_x( 'minutes', 'unit suffix after a number input', 'quick-2fa' ),
-	esc_html__( 'How long verification codes remain valid (5-60 minutes).', 'quick-2fa' )
+	esc_html(
+		sprintf(
+			/* translators: %1$d and %2$d are the shortest and longest expiry in minutes */
+			__( 'How long verification codes remain valid (%1$d-%2$d minutes).', 'quick-2fa' ),
+			$field_bounds['code_expiry']['min'],
+			$field_bounds['code_expiry']['max']
+		)
+	)
 );
 
 printf(
-	'<tr><th scope="row"><label for="quick2fa_trusted_device_expiry">%s</label></th><td><input type="number" name="%s" id="quick2fa_trusted_device_expiry" value="%s" min="1" max="365" class="small-text"> %s<p class="description">%s</p></td></tr>',
+	'<tr><th scope="row"><label for="quick2fa_trusted_device_expiry">%s</label></th><td><input type="number" name="%s" id="quick2fa_trusted_device_expiry" value="%s" min="%d" max="%d" class="small-text"> %s<p class="description">%s</p></td></tr>',
 	esc_html__( 'Trust Device Duration', 'quick-2fa' ),
 	esc_attr( $const_option_trusted_device_expiry ),
 	esc_attr( $trusted_device_expiry ),
+	(int) $field_bounds['trusted_device_expiry']['min'],
+	(int) $field_bounds['trusted_device_expiry']['max'],
 	esc_html_x( 'days', 'unit suffix after a number input', 'quick-2fa' ),
-	esc_html__( 'How long a trusted device remains trusted before requiring 2FA again (1-365 days).', 'quick-2fa' )
+	esc_html(
+		sprintf(
+			/* translators: %1$d and %2$d are the shortest and longest duration in days */
+			__( 'How long a trusted device remains trusted before requiring 2FA again (%1$d-%2$d days).', 'quick-2fa' ),
+			$field_bounds['trusted_device_expiry']['min'],
+			$field_bounds['trusted_device_expiry']['max']
+		)
+	)
 );
 
 printf(
-	'<tr><th scope="row"><label for="quick2fa_lockout_duration">%s</label></th><td><input type="number" name="%s" id="quick2fa_lockout_duration" value="%s" min="1" max="1440" class="small-text"> %s<p class="description">%s</p></td></tr>',
+	'<tr><th scope="row"><label for="quick2fa_lockout_duration">%s</label></th><td><input type="number" name="%s" id="quick2fa_lockout_duration" value="%s" min="%d" max="%d" class="small-text"> %s<p class="description">%s</p></td></tr>',
 	esc_html__( 'Auto-Lock Duration', 'quick-2fa' ),
 	esc_attr( $const_option_lockout_duration ),
 	esc_attr( $lockout_duration ),
+	(int) $field_bounds['lockout_duration']['min'],
+	(int) $field_bounds['lockout_duration']['max'],
 	esc_html_x( 'minutes', 'unit suffix after a number input', 'quick-2fa' ),
-	esc_html__( 'Duration to lock accounts after too many failed verification attempts (1-1440 minutes = 1 minute to 24 hours).', 'quick-2fa' )
+	esc_html(
+		sprintf(
+			/* translators: %1$d and %2$d are the shortest and longest duration in minutes */
+			__( 'Duration to lock accounts after too many failed verification attempts (%1$d-%2$d minutes).', 'quick-2fa' ),
+			$field_bounds['lockout_duration']['min'],
+			$field_bounds['lockout_duration']['max']
+		)
+	)
 );
 
 echo '</tbody></table>';
@@ -203,21 +249,39 @@ printf(
 );
 
 printf(
-	'<tr><th scope="row"><label for="quick2fa_password_reminder_period">%s</label></th><td><input type="number" name="%s" id="quick2fa_password_reminder_period" value="%s" min="30" max="365" class="small-text"> %s<p class="description">%s</p></td></tr>',
+	'<tr><th scope="row"><label for="quick2fa_password_reminder_period">%s</label></th><td><input type="number" name="%s" id="quick2fa_password_reminder_period" value="%s" min="%d" max="%d" class="small-text"> %s<p class="description">%s</p></td></tr>',
 	esc_html__( 'Reminder Period', 'quick-2fa' ),
 	esc_attr( $const_option_password_reminder_period ),
 	esc_attr( $password_reminder_period ),
+	(int) $field_bounds['password_reminder_period']['min'],
+	(int) $field_bounds['password_reminder_period']['max'],
 	esc_html_x( 'days', 'unit suffix after a number input', 'quick-2fa' ),
-	esc_html__( 'Remind users to change their password after this many days (30-365 days).', 'quick-2fa' )
+	esc_html(
+		sprintf(
+			/* translators: %1$d and %2$d are the shortest and longest period in days */
+			__( 'Remind users to change their password after this many days (%1$d-%2$d days).', 'quick-2fa' ),
+			$field_bounds['password_reminder_period']['min'],
+			$field_bounds['password_reminder_period']['max']
+		)
+	)
 );
 
 printf(
-	'<tr><th scope="row"><label for="quick2fa_password_reminder_cooldown">%s</label></th><td><input type="number" name="%s" id="quick2fa_password_reminder_cooldown" value="%s" min="1" max="90" class="small-text"> %s<p class="description">%s</p></td></tr>',
+	'<tr><th scope="row"><label for="quick2fa_password_reminder_cooldown">%s</label></th><td><input type="number" name="%s" id="quick2fa_password_reminder_cooldown" value="%s" min="%d" max="%d" class="small-text"> %s<p class="description">%s</p></td></tr>',
 	esc_html__( 'Reminder Cooldown', 'quick-2fa' ),
 	esc_attr( $const_option_password_reminder_cooldown ),
 	esc_attr( $password_reminder_cooldown ),
+	(int) $field_bounds['password_reminder_cooldown']['min'],
+	(int) $field_bounds['password_reminder_cooldown']['max'],
 	esc_html_x( 'days', 'unit suffix after a number input', 'quick-2fa' ),
-	esc_html__( 'Wait this many days before showing the reminder again if dismissed (1-90 days).', 'quick-2fa' )
+	esc_html(
+		sprintf(
+			/* translators: %1$d and %2$d are the shortest and longest cooldown in days */
+			__( 'Wait this many days before showing the reminder again if dismissed (%1$d-%2$d days).', 'quick-2fa' ),
+			$field_bounds['password_reminder_cooldown']['min'],
+			$field_bounds['password_reminder_cooldown']['max']
+		)
+	)
 );
 
 echo '</tbody></table>';
@@ -248,7 +312,7 @@ printf(
 	esc_attr( $const_option_delete_data_on_uninstall ),
 	checked( $delete_data_on_uninstall, true, false ),
 	esc_html__( 'Delete all plugin data when uninstalled', 'quick-2fa' ),
-	esc_html__( 'When the plugin is deleted from the Plugins screen, also delete its settings, account locks, trusted devices, event logs and last-login records. Deactivating the plugin never deletes anything.', 'quick-2fa' )
+	esc_html__( 'When the plugin is deleted from the Plugins screen, also delete its settings, account locks, trusted devices, event logs and last-login records. Deactivating the plugin never deletes settings or user data.', 'quick-2fa' )
 );
 
 echo '</tbody></table>';

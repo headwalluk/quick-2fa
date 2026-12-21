@@ -430,7 +430,7 @@ class Settings {
 	/**
 	 * Add a Settings link first in the plugin's row on the Plugins screen.
 	 *
-	 * @since 1.9.3
+	 * @since 1.10.0
 	 *
 	 * @param mixed $action_links The row's action links.
 	 *
@@ -689,6 +689,37 @@ class Settings {
 		$const_mode_all                          = MODE_ALL;
 		$const_mode_roles                        = MODE_ROLES;
 		$const_mode_disabled                     = MODE_DISABLED;
+
+		$field_bounds = array(
+			'verification_period'        => array(
+				'min' => VERIFICATION_PERIOD_MIN,
+				'max' => VERIFICATION_PERIOD_MAX,
+			),
+			'code_length'                => array(
+				'min' => CODE_LENGTH_MIN,
+				'max' => CODE_LENGTH_MAX,
+			),
+			'code_expiry'                => array(
+				'min' => CODE_EXPIRY_MIN,
+				'max' => CODE_EXPIRY_MAX,
+			),
+			'trusted_device_expiry'      => array(
+				'min' => TRUSTED_DEVICE_EXPIRY_MIN,
+				'max' => TRUSTED_DEVICE_EXPIRY_MAX,
+			),
+			'lockout_duration'           => array(
+				'min' => LOCKOUT_DURATION_MIN,
+				'max' => LOCKOUT_DURATION_MAX,
+			),
+			'password_reminder_period'   => array(
+				'min' => PASSWORD_REMINDER_PERIOD_MIN,
+				'max' => PASSWORD_REMINDER_PERIOD_MAX,
+			),
+			'password_reminder_cooldown' => array(
+				'min' => PASSWORD_REMINDER_COOLDOWN_MIN,
+				'max' => PASSWORD_REMINDER_COOLDOWN_MAX,
+			),
+		);
 
 		require QUICK_2FA_PATH . 'views/settings-page.php';
 	}
