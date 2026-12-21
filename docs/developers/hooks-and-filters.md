@@ -109,7 +109,7 @@ Disable the in-plugin GitHub auto-updater. Useful for staging environments, loca
 **Parameters:**
 - `bool $enabled` — `true` by default
 
-**Returns:** `bool` — Return `false` to disable update checks. An update already found is withdrawn at once, so it is neither listed nor auto-installed.
+**Returns:** `bool` — Return `false` to disable update checks. An update already found is withdrawn at once, so it is neither listed nor auto-installed. The plugin's row on the Plugins screen also loses its **View details** and auto-update links.
 
 ```php
 // Disable updates on staging

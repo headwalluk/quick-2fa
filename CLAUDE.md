@@ -156,7 +156,9 @@ wp quick-2fa emergency-disable --yes        # Disable 2FA entirely
 Follow the skill's `release.md` (public). The version check in `release.yml` exists because
 v1.2.2 shipped with the header bumped and `QUICK_2FA_VERSION` left behind, which made the updater
 advertise a permanent false update on every site; see the 1.3.0 entry in `CHANGELOG.md`. The
-updater's repository is `UPDATER_GITHUB_REPO` in `constants.php`.
+updater's repository is `UPDATER_GITHUB_REPO` in `constants.php`. The workflow also puts the
+version's `CHANGELOG.md` section in the GitHub Release. *View details* reads `CHANGELOG.md` itself, at the
+release tag, and prints `views/plugin-description.php`: keep that in step with what the plugin does.
 
 ## Reference Files
 

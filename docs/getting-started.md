@@ -25,7 +25,7 @@
 2. WordPress admin → Plugins → Add New Plugin → Upload Plugin → choose the zip → Install Now → Activate
 3. *(Optional)* Settings → Quick 2FA, or the **Settings** link in Quick 2FA's row on the Plugins screen, to tune the defaults
 
-After install, the plugin is offered future updates through the bundled GitHub updater, on the Plugins and Updates screens like any other plugin. They install automatically only if auto-updates are turned on for it. No additional configuration needed.
+After install, the plugin is offered future updates through the bundled GitHub updater, on the Plugins and Updates screens like any other plugin. **View details** in its row on the Plugins screen describes the plugin and lists the changes in recent versions. Updates install automatically only if auto-updates are turned on for it. No additional configuration needed.
 
 ### Must-Use plugin
 
