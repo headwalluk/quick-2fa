@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T07:13:22+00:00\n"
+"PO-Revision-Date: 2026-12-21T10:55:24+00:00\n"
 "POT-Creation-Date: 2026-06-18T20:31:42+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Quick 2FA 1.2.0\n"
@@ -506,6 +506,58 @@ msgstr "Remind Me Later"
 #: views/verification-page.php:103
 msgid "&larr; Log out"
 msgstr "&larr; Log out"
+
+#: views/plugin-description.php:20
+msgid "Quick 2FA adds a second step to WordPress admin logins. After entering their password, a user is sent a short code by email and must type it in before the admin area loads. There is no authenticator app to set up and no third-party service involved."
+msgstr "Quick 2FA adds a second step to WordPress admin logins. After entering their password, a user is sent a short code by email and must type it in before the admin area loads. There is no authenticator app to set up and no third-party service involved."
+
+#: views/plugin-description.php:23
+msgid "What it does"
+msgstr "What it does"
+
+#: views/plugin-description.php:26
+msgid "Asks every user for a code, or only the roles you choose."
+msgstr "Asks every user for a code, or only the roles you choose."
+
+#: views/plugin-description.php:27
+msgid "Remembers trusted devices, so people are not asked for a code at every login. Changing a password revokes all of that user's trusted devices."
+msgstr "Remembers trusted devices, so people are not asked for a code at every login. Changing a password revokes all of that user's trusted devices."
+
+#. translators: %d: number of wrong codes that locks an account
+#: views/plugin-description.php:30
+#, php-format
+msgid "Locks an account after %d wrong code. You can also lock and unlock accounts from the Users screen."
+msgid_plural "Locks an account after %d wrong codes. You can also lock and unlock accounts from the Users screen."
+msgstr[0] "Locks an account after %d wrong code. You can also lock and unlock accounts from the Users screen."
+msgstr[1] "Locks an account after %d wrong codes. You can also lock and unlock accounts from the Users screen."
+
+#: views/plugin-description.php:33
+msgid "Reminds users to change an old password."
+msgstr "Reminds users to change an old password."
+
+#: views/plugin-description.php:34
+msgid "Records each user's last login, and keeps a log of security events such as codes sent and accounts locked."
+msgstr "Records each user's last login, and keeps a log of security events such as codes sent and accounts locked."
+
+#: views/plugin-description.php:35
+msgid "Includes WP-CLI commands for checking accounts, locking them all in an emergency, and turning 2FA off if emails stop arriving."
+msgstr "Includes WP-CLI commands for checking accounts, locking them all in an emergency, and turning 2FA off if emails stop arriving."
+
+#: views/plugin-description.php:44
+msgid "Before you start"
+msgstr "Before you start"
+
+#: views/plugin-description.php:48
+msgid "Codes are sent by email, so check that your site can send email reliably before you rely on it."
+msgstr "Codes are sent by email, so check that your site can send email reliably before you rely on it."
+
+#: views/plugin-description.php:53
+msgid "The REST API, WP-CLI, AJAX, cron, XML-RPC and Application Passwords are not asked for a code, so existing integrations keep working."
+msgstr "The REST API, WP-CLI, AJAX, cron, XML-RPC and Application Passwords are not asked for a code, so existing integrations keep working."
+
+#: views/plugin-description.php:56
+msgid "Read the documentation"
+msgstr "Read the documentation"
 
 #: views/profile-trusted-devices.php:17
 msgid "Two-Factor Authentication"

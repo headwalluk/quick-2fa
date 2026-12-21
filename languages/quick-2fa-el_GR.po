@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T07:13:22+00:00\n"
+"PO-Revision-Date: 2026-12-21T10:55:22+00:00\n"
 "POT-Creation-Date: 2026-06-21T14:16:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Quick 2FA 1.2.0\n"
@@ -506,6 +506,58 @@ msgstr "Υπενθύμισέ μου αργότερα"
 #: views/verification-page.php:103
 msgid "&larr; Log out"
 msgstr "&larr; Αποσύνδεση"
+
+#: views/plugin-description.php:20
+msgid "Quick 2FA adds a second step to WordPress admin logins. After entering their password, a user is sent a short code by email and must type it in before the admin area loads. There is no authenticator app to set up and no third-party service involved."
+msgstr "Το Quick 2FA προσθέτει ένα δεύτερο βήμα στη διαδικασία σύνδεσης στο περιβάλλον διαχείρισης του WordPress. Αφού εισαγάγει τον κωδικό πρόσβασής του, ο χρήστης λαμβάνει έναν σύντομο κωδικό μέσω email και πρέπει να τον πληκτρολογήσει πριν φορτωθεί το περιβάλλον διαχείρισης. Δεν απαιτείται η εγκατάσταση εφαρμογής επαλήθευσης ταυτότητας ούτε εμπλέκεται κάποια υπηρεσία τρίτου μέρους."
+
+#: views/plugin-description.php:23
+msgid "What it does"
+msgstr "Τι κάνει"
+
+#: views/plugin-description.php:26
+msgid "Asks every user for a code, or only the roles you choose."
+msgstr "Ζητά κωδικό από όλους τους χρήστες ή μόνο από τους ρόλους που επιλέγετε."
+
+#: views/plugin-description.php:27
+msgid "Remembers trusted devices, so people are not asked for a code at every login. Changing a password revokes all of that user's trusted devices."
+msgstr "Απομνημονεύει τις αξιόπιστες συσκευές, ώστε να μην ζητείται κωδικός από τους χρήστες σε κάθε σύνδεση. Η αλλαγή κωδικού πρόσβασης ακυρώνει όλες τις αξιόπιστες συσκευές του συγκεκριμένου χρήστη."
+
+#. translators: %d: number of wrong codes that locks an account
+#: views/plugin-description.php:30
+#, php-format
+msgid "Locks an account after %d wrong code. You can also lock and unlock accounts from the Users screen."
+msgid_plural "Locks an account after %d wrong codes. You can also lock and unlock accounts from the Users screen."
+msgstr[0] "Κλειδώνει έναν λογαριασμό μετά από %d λανθασμένο κωδικό. Μπορείτε επίσης να κλειδώσετε και να ξεκλειδώσετε λογαριασμούς από την οθόνη «Χρήστες»."
+msgstr[1] "Κλειδώνει έναν λογαριασμό μετά από %d λανθασμένους κωδικούς. Μπορείτε επίσης να κλειδώσετε και να ξεκλειδώσετε λογαριασμούς από την οθόνη «Χρήστες»."
+
+#: views/plugin-description.php:33
+msgid "Reminds users to change an old password."
+msgstr "Υπενθυμίζει στους χρήστες να αλλάξουν έναν παλιό κωδικό πρόσβασης."
+
+#: views/plugin-description.php:34
+msgid "Records each user's last login, and keeps a log of security events such as codes sent and accounts locked."
+msgstr "Καταγράφει την τελευταία σύνδεση κάθε χρήστη και διατηρεί αρχείο καταγραφής συμβάντων ασφαλείας, όπως κωδικοί που έχουν αποσταλεί και λογαριασμοί που έχουν κλειδωθεί."
+
+#: views/plugin-description.php:35
+msgid "Includes WP-CLI commands for checking accounts, locking them all in an emergency, and turning 2FA off if emails stop arriving."
+msgstr "Περιλαμβάνει εντολές WP-CLI για τον έλεγχο των λογαριασμών, το κλείδωμα όλων τους σε περίπτωση έκτακτης ανάγκης και την απενεργοποίηση της διπλής επαλήθευσης (2FA) σε περίπτωση που σταματήσουν να φτάνουν τα email."
+
+#: views/plugin-description.php:44
+msgid "Before you start"
+msgstr "Πριν ξεκινήσετε"
+
+#: views/plugin-description.php:48
+msgid "Codes are sent by email, so check that your site can send email reliably before you rely on it."
+msgstr "Οι κωδικοί αποστέλλονται μέσω email, οπότε βεβαιωθείτε ότι ο ιστότοπός σας μπορεί να στέλνει email αξιόπιστα πριν βασιστείτε σε αυτόν."
+
+#: views/plugin-description.php:53
+msgid "The REST API, WP-CLI, AJAX, cron, XML-RPC and Application Passwords are not asked for a code, so existing integrations keep working."
+msgstr "Το REST API, το WP-CLI, το AJAX, το cron, το XML-RPC και οι κωδικοί πρόσβασης εφαρμογών δεν απαιτούν την εισαγωγή κωδικού, οπότε οι υπάρχουσες ενσωματώσεις συνεχίζουν να λειτουργούν κανονικά."
+
+#: views/plugin-description.php:56
+msgid "Read the documentation"
+msgstr "Διαβάστε την τεκμηρίωση"
 
 #: views/profile-trusted-devices.php:17
 msgid "Two-Factor Authentication"

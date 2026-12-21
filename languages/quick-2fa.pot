@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T07:13:22+00:00\n"
-"Project-Id-Version: Quick 2FA 1.10.0\n"
+"POT-Creation-Date: 2026-12-21T10:55:21+00:00\n"
+"Project-Id-Version: Quick 2FA 1.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quick-2fa\n"
 "X-Domain: quick-2fa\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -505,6 +505,58 @@ msgstr ""
 #: views/password-page.php:123
 #: views/verification-page.php:103
 msgid "&larr; Log out"
+msgstr ""
+
+#: views/plugin-description.php:20
+msgid "Quick 2FA adds a second step to WordPress admin logins. After entering their password, a user is sent a short code by email and must type it in before the admin area loads. There is no authenticator app to set up and no third-party service involved."
+msgstr ""
+
+#: views/plugin-description.php:23
+msgid "What it does"
+msgstr ""
+
+#: views/plugin-description.php:26
+msgid "Asks every user for a code, or only the roles you choose."
+msgstr ""
+
+#: views/plugin-description.php:27
+msgid "Remembers trusted devices, so people are not asked for a code at every login. Changing a password revokes all of that user's trusted devices."
+msgstr ""
+
+#. translators: %d: number of wrong codes that locks an account
+#: views/plugin-description.php:30
+#, php-format
+msgid "Locks an account after %d wrong code. You can also lock and unlock accounts from the Users screen."
+msgid_plural "Locks an account after %d wrong codes. You can also lock and unlock accounts from the Users screen."
+msgstr[0] ""
+msgstr[1] ""
+
+#: views/plugin-description.php:33
+msgid "Reminds users to change an old password."
+msgstr ""
+
+#: views/plugin-description.php:34
+msgid "Records each user's last login, and keeps a log of security events such as codes sent and accounts locked."
+msgstr ""
+
+#: views/plugin-description.php:35
+msgid "Includes WP-CLI commands for checking accounts, locking them all in an emergency, and turning 2FA off if emails stop arriving."
+msgstr ""
+
+#: views/plugin-description.php:44
+msgid "Before you start"
+msgstr ""
+
+#: views/plugin-description.php:48
+msgid "Codes are sent by email, so check that your site can send email reliably before you rely on it."
+msgstr ""
+
+#: views/plugin-description.php:53
+msgid "The REST API, WP-CLI, AJAX, cron, XML-RPC and Application Passwords are not asked for a code, so existing integrations keep working."
+msgstr ""
+
+#: views/plugin-description.php:56
+msgid "Read the documentation"
 msgstr ""
 
 #: views/profile-trusted-devices.php:17

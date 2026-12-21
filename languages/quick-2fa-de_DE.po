@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T07:13:22+00:00\n"
+"PO-Revision-Date: 2026-12-21T10:55:21+00:00\n"
 "POT-Creation-Date: 2026-06-18T20:31:42+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Quick 2FA 1.2.0\n"
@@ -506,6 +506,58 @@ msgstr "Später daran erinnern"
 #: views/verification-page.php:103
 msgid "&larr; Log out"
 msgstr "&larr; Abmelden"
+
+#: views/plugin-description.php:20
+msgid "Quick 2FA adds a second step to WordPress admin logins. After entering their password, a user is sent a short code by email and must type it in before the admin area loads. There is no authenticator app to set up and no third-party service involved."
+msgstr "„Quick 2FA“ fügt einen zweiten Schritt bei der Anmeldung im WordPress-Adminbereich hinzu. Nach Eingabe des Passworts erhält der Benutzer per E-Mail einen kurzen Code, den er eingeben muss, bevor der Adminbereich geladen wird. Es muss keine Authentifizierungs-App eingerichtet werden, und es ist kein Drittanbieter-Dienst beteiligt."
+
+#: views/plugin-description.php:23
+msgid "What it does"
+msgstr "Was es bewirkt"
+
+#: views/plugin-description.php:26
+msgid "Asks every user for a code, or only the roles you choose."
+msgstr "Fragt jeden Benutzer nach einem Code oder nur die von Ihnen ausgewählten Rollen."
+
+#: views/plugin-description.php:27
+msgid "Remembers trusted devices, so people are not asked for a code at every login. Changing a password revokes all of that user's trusted devices."
+msgstr "Es werden vertrauenswürdige Geräte gespeichert, sodass die Benutzer nicht bei jeder Anmeldung zur Eingabe eines Codes aufgefordert werden. Durch das Ändern eines Passworts werden alle vertrauenswürdigen Geräte dieses Benutzers widerrufen."
+
+#. translators: %d: number of wrong codes that locks an account
+#: views/plugin-description.php:30
+#, php-format
+msgid "Locks an account after %d wrong code. You can also lock and unlock accounts from the Users screen."
+msgid_plural "Locks an account after %d wrong codes. You can also lock and unlock accounts from the Users screen."
+msgstr[0] "Sperrt ein Konto nach %d falscher Eingabe. Sie können Konten auch über den Bildschirm „Benutzer“ sperren und entsperren."
+msgstr[1] "Sperrt ein Konto nach %d falschen Codes. Sie können Konten auch über den Bildschirm „Benutzer“ sperren und entsperren."
+
+#: views/plugin-description.php:33
+msgid "Reminds users to change an old password."
+msgstr "Erinnert die Benutzer daran, ein veraltetes Passwort zu ändern."
+
+#: views/plugin-description.php:34
+msgid "Records each user's last login, and keeps a log of security events such as codes sent and accounts locked."
+msgstr "Zeichnet die letzte Anmeldung jedes Benutzers auf und führt ein Protokoll über Sicherheitsereignisse wie versendete Codes und gesperrte Konten."
+
+#: views/plugin-description.php:35
+msgid "Includes WP-CLI commands for checking accounts, locking them all in an emergency, and turning 2FA off if emails stop arriving."
+msgstr "Enthält WP-CLI-Befehle zum Überprüfen von Konten, zum Sperren aller Konten im Notfall und zum Deaktivieren der 2FA, falls keine E-Mails mehr eingehen."
+
+#: views/plugin-description.php:44
+msgid "Before you start"
+msgstr "Bevor Sie beginnen"
+
+#: views/plugin-description.php:48
+msgid "Codes are sent by email, so check that your site can send email reliably before you rely on it."
+msgstr "Die Codes werden per E-Mail versendet. Überprüfen Sie daher, ob Ihre Website zuverlässig E-Mails versenden kann, bevor Sie sich darauf verlassen."
+
+#: views/plugin-description.php:53
+msgid "The REST API, WP-CLI, AJAX, cron, XML-RPC and Application Passwords are not asked for a code, so existing integrations keep working."
+msgstr "Für die REST-API, WP-CLI, AJAX, cron, XML-RPC und Anwendungskennwörter wird kein Code abgefragt, sodass bestehende Integrationen weiterhin funktionieren."
+
+#: views/plugin-description.php:56
+msgid "Read the documentation"
+msgstr "Lesen Sie die Dokumentation"
 
 #: views/profile-trusted-devices.php:17
 msgid "Two-Factor Authentication"

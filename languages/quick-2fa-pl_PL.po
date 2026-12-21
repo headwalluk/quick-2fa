@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T07:13:22+00:00\n"
+"PO-Revision-Date: 2026-12-21T10:55:28+00:00\n"
 "POT-Creation-Date: 2026-06-21T14:16:24+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Project-Id-Version: Quick 2FA 1.2.0\n"
@@ -515,6 +515,59 @@ msgstr "Przypomnij mi później"
 #: views/verification-page.php:103
 msgid "&larr; Log out"
 msgstr "&larr; Wyloguj się"
+
+#: views/plugin-description.php:20
+msgid "Quick 2FA adds a second step to WordPress admin logins. After entering their password, a user is sent a short code by email and must type it in before the admin area loads. There is no authenticator app to set up and no third-party service involved."
+msgstr "Quick 2FA wprowadza dodatkowy etap logowania do panelu administracyjnego WordPressa. Po wpisaniu hasła użytkownik otrzymuje e-mailem krótki kod, który musi wprowadzić przed załadowaniem panelu administracyjnego. Nie trzeba konfigurować żadnej aplikacji uwierzytelniającej ani korzystać z usług podmiotów zewnętrznych."
+
+#: views/plugin-description.php:23
+msgid "What it does"
+msgstr "Jak to działa"
+
+#: views/plugin-description.php:26
+msgid "Asks every user for a code, or only the roles you choose."
+msgstr "Wymaga podania kodu od każdego użytkownika lub tylko od wybranych przez Ciebie ról."
+
+#: views/plugin-description.php:27
+msgid "Remembers trusted devices, so people are not asked for a code at every login. Changing a password revokes all of that user's trusted devices."
+msgstr "Zapamiętuje zaufane urządzenia, dzięki czemu użytkownicy nie są proszeni o podanie kodu przy każdym logowaniu. Zmiana hasła powoduje unieważnienie wszystkich zaufanych urządzeń danego użytkownika."
+
+#. translators: %d: number of wrong codes that locks an account
+#: views/plugin-description.php:30
+#, php-format
+msgid "Locks an account after %d wrong code. You can also lock and unlock accounts from the Users screen."
+msgid_plural "Locks an account after %d wrong codes. You can also lock and unlock accounts from the Users screen."
+msgstr[0] "Konto zostanie zablokowane po %d błędnym kodzie. Możesz również blokować i odblokowywać konta na ekranie „Użytkownicy”."
+msgstr[1] "Konto zostanie zablokowane po %d błędnych kodach. Możesz również blokować i odblokowywać konta na ekranie Użytkownicy."
+msgstr[2] "Konto zostanie zablokowane po %d błędnych kodach. Możesz również blokować i odblokowywać konta na ekranie „Użytkownicy”."
+
+#: views/plugin-description.php:33
+msgid "Reminds users to change an old password."
+msgstr "Przypomina użytkownikom o konieczności zmiany starego hasła."
+
+#: views/plugin-description.php:34
+msgid "Records each user's last login, and keeps a log of security events such as codes sent and accounts locked."
+msgstr "Rejestruje datę ostatniego logowania każdego użytkownika oraz prowadzi dziennik zdarzeń związanych z bezpieczeństwem, takich jak wysłane kody i zablokowane konta."
+
+#: views/plugin-description.php:35
+msgid "Includes WP-CLI commands for checking accounts, locking them all in an emergency, and turning 2FA off if emails stop arriving."
+msgstr "Zawiera polecenia WP-CLI służące do sprawdzania kont, zablokowania ich wszystkich w sytuacji awaryjnej oraz wyłączenia uwierzytelniania dwuskładnikowego (2FA), jeśli przestaną przychodzić wiadomości e-mail."
+
+#: views/plugin-description.php:44
+msgid "Before you start"
+msgstr "Zanim zaczniesz"
+
+#: views/plugin-description.php:48
+msgid "Codes are sent by email, so check that your site can send email reliably before you rely on it."
+msgstr "Kody są wysyłane pocztą elektroniczną, więc zanim zaczniesz z nich korzystać, upewnij się, że Twoja strona niezawodnie wysyła wiadomości e-mail."
+
+#: views/plugin-description.php:53
+msgid "The REST API, WP-CLI, AJAX, cron, XML-RPC and Application Passwords are not asked for a code, so existing integrations keep working."
+msgstr "W przypadku interfejsu REST API, WP-CLI, AJAX, cron, XML-RPC oraz haseł aplikacji nie jest wymagane podanie kodu, więc istniejące integracje nadal działają."
+
+#: views/plugin-description.php:56
+msgid "Read the documentation"
+msgstr "Zapoznaj się z dokumentacją"
 
 #: views/profile-trusted-devices.php:17
 msgid "Two-Factor Authentication"

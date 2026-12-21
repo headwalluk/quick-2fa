@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.11.0] — 2026-12-21
+
+### Added
+
+- **"View details" is always on the Plugins screen.** The link used to appear only while an update was waiting. It replaces "Visit plugin site"; the panel links to the plugin's page. If GitHub can't be reached, the panel shows the installed version's details.
+- **WordPress's "Enable auto-updates" link shows while the plugin is up to date**, for the same reason.
+- **An icon on the Updates screen.** The installed version supplies it, so it first appears with the update after this one.
+- **A banner and a full description in the "View details" panel.** The description was one line.
+
+### Changed
+
+- **The panel's changelog tab covers the ten most recent versions.** It showed the same general text for every release. The updater now reads this file from GitHub, only when the panel is opened, and keeps it for 12 hours.
+- **Each GitHub Release lists what changed in it**, from this file.
+
+### Fixed
+
+- **The changelog tab is formatted.** It printed Markdown as it was written, asterisks and all.
+- **No dead link in the panel.** It offered a WordPress.org plugin page, which Quick 2FA doesn't have.
+
 ## [1.10.0] — 2026-12-21
 
 ### Added
