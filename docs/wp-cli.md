@@ -81,7 +81,7 @@ wp quick-2fa clear-devices admin
 
 ### `emergency-disable [--yes] [--dry-run]`
 
-Set Quick 2FA to `disabled` mode, bypassing all 2FA checks. Use this only if you can't complete verification (codes aren't arriving, for example) and have no other recovery path. It doesn't remove account locks: a locked account still can't log in, so unlock it with `wp quick-2fa unlock`.
+Set Quick 2FA to `disabled` mode, bypassing all 2FA checks. Use this only if you can't complete verification (codes aren't arriving, for example) and have no other recovery path. It doesn't remove account locks: a locked account still can't log in or use an open session, so unlock it with `wp quick-2fa unlock`.
 
 ```bash
 wp quick-2fa emergency-disable          # asks for confirmation

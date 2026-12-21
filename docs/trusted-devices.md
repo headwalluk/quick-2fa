@@ -68,4 +68,4 @@ wp option update quick2fa_disable_trusted_devices 1
 
 `1`, `true`, `yes` and `on` switch device trust off. Set it back to `0` to switch it on again.
 
-While the feature is off, the device lists are ignored but kept. Switching it back on restores them, apart from any entries that have expired in the meantime.
+While the feature is off, the device lists are ignored but kept, and the **Two-Factor Authentication** section is hidden from profile pages. Switching it back on restores them, apart from any entries that have expired in the meantime.

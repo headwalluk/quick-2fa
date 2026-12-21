@@ -1,6 +1,6 @@
 # Hooks and filters
 
-This is the **public extension surface** of Quick 2FA. Anything not listed here should be considered internal — it may change without notice between releases. Functions in the `Quick_2FA` namespace are private; the filters and actions below are the supported integration points.
+This is the **public extension surface** of Quick 2FA: the filters and actions below, plus the [other public contracts](#other-public-contracts) at the end of this page, the [WP-CLI commands](../wp-cli.md) and the [abilities](abilities.md). Anything not listed in those should be considered internal — it may change without notice between releases. Functions in the `Quick_2FA` namespace are private.
 
 ## Compatibility
 
@@ -124,7 +124,7 @@ add_filter( 'quick2fa_updater_enabled', function( $enabled ) {
 add_filter( 'quick2fa_updater_enabled', '__return_false' );
 ```
 
-The result is read as a boolean the way WordPress reads option values, so `'no'`, `'off'` and `'false'` also disable updates.
+The result is read with PHP's `FILTER_VALIDATE_BOOLEAN`: only `true`, `1`, `'1'`, `'true'`, `'on'` and `'yes'` leave updates on. Anything else turns them off, including `'no'`, `'off'`, `'false'`, and `null` from a callback that forgets to return a value.
 
 **Deprecated name:** before 1.5.0 this filter was `quick_2fa_updater_enabled`. The old name still works: its result is passed on to `quick2fa_updater_enabled`, and WordPress raises a deprecation notice when `WP_DEBUG` is on. Rename your `add_filter()` call.
 
@@ -193,6 +193,8 @@ The same context is written to the account's event log.
 
 Fires after an account is locked, automatically or by hand, once the lock is saved. If the lock can't be saved, it doesn't fire, and the failure is written to the PHP error log.
 
+A lock never shortens a longer one. If the account already has a lock that ends later, that lock is kept and the action fires with its end time, so locking an account that is already locked by hand fires the action again.
+
 **Parameters:**
 - `int $user_id` — The locked user
 - `int $locked_until` — Unix timestamp the lock ends. A manual lock is set about 200 years ahead
@@ -217,7 +219,7 @@ add_action( 'quick2fa_account_locked', function( $user_id, $locked_until, $conte
 
 ### `quick2fa_account_unlocked`
 
-Fires after an account is unlocked by hand, from the admin UI or WP-CLI, once the lock is removed. It doesn't fire when a timed lock simply runs out, or when the lock can't be removed.
+Fires after an account is unlocked by hand, from the admin UI or WP-CLI, once the lock is removed. It also fires when an unlock is requested for an account that wasn't locked. It doesn't fire when a timed lock simply runs out, or when the lock can't be removed.
 
 **Parameters:**
 - `int $user_id` — The unlocked user
@@ -241,3 +243,14 @@ The one exception is last-login data, which is published for reading because Wor
 | `quick2fa_last_login_since` | Option | Unix timestamp of the first login this site recorded |
 
 Read these with `get_user_meta()` and `get_option()`, using the literal strings; the PHP constants that hold them are private. Don't write to them.
+
+## Other public contracts
+
+These are stable in the same way as the hooks above:
+
+| Contract | Values |
+|----------|--------|
+| Login page URLs | `wp-login.php?q2fa=verify` (the verification page) and `wp-login.php?q2fa=password` (the password reminder page) |
+| Script and style handles | `quick-2fa-login`, `quick-2fa-password-page`, `quick-2fa-settings`, `quick-2fa-profile`, `quick-2fa-users`. Use them to dequeue or to add your own styles after them |
+
+The verification and password pages are rendered in the login context, and fire WordPress's own `login_enqueue_scripts`, `login_head` and `login_footer` actions. Code hooked to those for `wp-login.php` also runs on Quick 2FA's pages.

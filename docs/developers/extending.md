@@ -129,7 +129,8 @@ recording began, so you can tell the two cases apart:
 ```php
 $recording_since = (int) get_option( 'quick2fa_last_login_since', 0 );
 $last_login      = (int) get_user_meta( $user_id, '_quick2fa_last_login', true );
-$registered      = strtotime( get_userdata( $user_id )->user_registered );
+$user            = get_userdata( $user_id );
+$registered      = $user instanceof WP_User ? strtotime( $user->user_registered ) : 0;
 
 if ( $last_login > 0 ) {
     // Known: this user logged in at $last_login.

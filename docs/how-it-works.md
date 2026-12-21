@@ -24,10 +24,11 @@ admin_init (priority 1)
         │     ├── XML-RPC request? → skip
         │     ├── Application Password auth? → skip
         │     ├── User Switching active? → skip
-        │     ├── theme/plugin editor loopback? → skip
-        │     └── plugin in disabled mode? → skip
+        │     └── theme/plugin editor loopback? → skip
         │
         ├── Account locked? → wp_logout() + wp_die()
+        │
+        ├── Plugin in disabled mode? → stop here
         │
         ├── Verification needed?
         │     └── Yes → store return URL → redirect to ?q2fa=verify
@@ -64,10 +65,10 @@ The following requests skip the 2FA check entirely. **This is intentional and im
 | XML-RPC (`XMLRPC_REQUEST`) | Legacy integration endpoint, app-level auth |
 | Application Passwords | Already represents an explicit out-of-band credential decision |
 | User Switching plugin | Admin-initiated impersonation, already authenticated as admin |
-| Theme/plugin editor loopback | Core's fatal-error check after a PHP edit loops back with the admin's auth cookie but not the device-trust cookie, so it would otherwise fail the trusted-device check, get redirected to verification, and cause the edit to be reverted. Validated against core's `scrape_key_*` transient so bare query params don't bypass |
-| Plugin mode set to `disabled` | The master off switch — useful as a temporary recovery state (see [configuration](configuration.md#2fa-mode)) |
+| Theme/plugin editor loopback | After a PHP edit, core requests an admin URL to check the site still loads, and reverts the edit if that request is redirected. Validated against core's `scrape_key_*` transient so bare query params don't bypass |
+| Plugin mode set to `disabled` | The master off switch — useful as a temporary recovery state (see [configuration](configuration.md#2fa-mode)). Turns off verification and the password reminder, but not account locks |
 
-**AJAX and REST requests are not challenged even from a session that hasn't verified.** Quick 2FA guards the admin screens, not every authenticated request: a user who has the password but not the code can't open the admin area, but a request they send directly to `admin-ajax.php` or the REST API with their login cookie is not stopped. Locking an account logs out its open sessions at their next admin page load, but not on those routes; to end them straight away, run `wp user session destroy <user> --all`. Quick 2FA's own [abilities](ai-agents.md) are the exception: called from a browser login, they refuse a session that hasn't verified.
+**AJAX and REST requests are not challenged even from a session that hasn't verified.** Quick 2FA guards the admin screens, not every authenticated request: a user who has the password but not the code can't open the admin area, but a request they send directly to `admin-ajax.php` or the REST API with their login cookie is not stopped. An automatic lock logs out the account's open sessions at their next admin page load (a manual lock ends them straight away), but not on those routes; to end them straight away, run `wp user session destroy <user> --all`. Quick 2FA's own [abilities](ai-agents.md) are the exception: called from a browser login, they refuse a session that hasn't verified.
 
 If you need to *also* protect any of these endpoints, that's a different security control (Application Passwords with strong scope, IP allow-listing at the web server, etc.) — Quick 2FA deliberately stays out of those layers.
 
@@ -109,7 +110,7 @@ Codes are **never stored in plaintext** — they're hashed with `wp_hash_passwor
 Everything Quick 2FA stores stays on your site, in the places listed above. Of it, these are personal data:
 
 - **Last-login timestamps**, recorded for every user on every successful login. Turn recording off with the `quick2fa_record_last_login` [filter](developers/hooks-and-filters.md#quick2fa_record_last_login)
-- **The security event log**, which records the time, IP address and user agent of each event, kept to the 50 most recent entries per user. See [account locking](account-locking.md)
+- **The security event log**, which records the time, IP address and user agent of each event, the email address each code was sent to, and the user ID of an administrator who locked, unlocked or revoked devices, kept to the 50 most recent entries per user. See [account locking](account-locking.md)
 - **Verification and password-change timestamps**
 
 Verification codes and trusted-device tokens are stored only as hashes. The raw device token lives only in a secure cookie in the user's browser.
@@ -118,13 +119,13 @@ Nothing about your site or its users is sent to an external service. The only ou
 
 ## Deactivating and deleting the plugin
 
-Deactivating Quick 2FA never deletes anything, so reactivating it picks up where it left off.
+Deactivating Quick 2FA never deletes settings or user data, so reactivating it picks up where it left off. It only clears short-lived entries: return URLs, the code-sending limit and pending Users-screen notices.
 
 Deleting the plugin from the Plugins screen also keeps everything, unless **Delete all plugin data when uninstalled** is ticked under **Settings → Quick 2FA → Uninstall**. With it ticked, deleting the plugin removes its settings, account locks, trusted devices, event logs, last-login records, outstanding codes and the `_password_last_changed` key. That key has no plugin prefix, so if another plugin also uses it, its values go too. Left unticked, the default, a reinstall finds the site as it was, locked accounts included.
 
 Last-login records can't be recreated once they're gone (see [reading last-login data](developers/extending.md#retention)), so export them first if you might want them later.
 
-On a site with a persistent object cache, a few short-lived per-user entries (return URLs and the code-sending limit) stay in the cache after deletion and expire within 15 minutes.
+On a site with a persistent object cache, a few short-lived entries (return URLs, the code-sending limit and Users-screen notices) stay in the cache after deletion and expire within 15 minutes.
 
 ## See also
 

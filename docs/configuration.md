@@ -1,6 +1,6 @@
 # Configuration
 
-All settings live under **Settings → Quick 2FA** in the WordPress admin. The defaults are deliberately conservative, and most sites can leave them alone. Each setting below is listed under the label the settings page shows, with its `wp_options` name for use with `wp option`.
+All settings live under **Settings → Quick 2FA** in the WordPress admin, also reached from the **Settings** link in Quick 2FA's row on the Plugins screen. The defaults are deliberately conservative, and most sites can leave them alone. Each setting below is listed under the label the settings page shows, with its `wp_options` name for use with `wp option`. Numeric settings give their allowed range after the default; a stored value outside it is ignored, and the default is used and logged.
 
 ## 2FA Mode
 
@@ -10,25 +10,25 @@ All settings live under **Settings → Quick 2FA** in the WordPress admin. The d
 |--------------------|-------|-----------|
 | Enabled for all users *(default)* | `all` | Every user who reaches the admin area must verify, including subscribers |
 | Enabled for specific roles | `roles` | Only users with one of the **Protected Roles** must verify |
-| Disabled | `disabled` | 2FA is off. Useful as a temporary recovery state |
+| Disabled | `disabled` | 2FA and password reminders are off. Account locks still apply. Useful as a temporary recovery state |
 
 **Protected Roles** (`quick2fa_protected_roles`) defaults to every role with the `install_plugins` or `manage_options` capability. On a standard site that is just Administrator. With **Enabled for specific roles** and no roles selected, no one is asked to verify.
 
-While the mode is **Disabled**, every admin screen shows users who can manage options an error notice saying that 2FA is off. To switch to disabled from the command line, use [`wp quick-2fa emergency-disable`](wp-cli.md#emergency-disable---yes).
+While the mode is **Disabled**, every admin screen shows users who can manage options an error notice saying that 2FA is off. To switch to disabled from the command line, use [`wp quick-2fa emergency-disable`](wp-cli.md#emergency-disable---yes---dry-run).
 
 ## Verification
 
 | Setting page label | Option | Default | What it does |
 |--------------------|--------|---------|--------------|
-| Verification Period | `quick2fa_verification_period` | `3` days | How long a verification trusts the device when "Trust this device" is left unticked, and how long a verified login session stays verified after its device is revoked. Not used when trusted devices are disabled; see [trusted devices](trusted-devices.md) |
-| Code Length | `quick2fa_code_length` | `6` digits | Length of the emailed numeric code |
-| Code Expiry | `quick2fa_code_expiry` | `15` minutes | How long an emailed code remains valid before the user must request a new one |
+| Verification Period | `quick2fa_verification_period` | `3` days (1–365) | How long a verification trusts the device when "Trust this device" is left unticked, and how long a verified login session stays verified after its device is revoked. Not used when trusted devices are disabled; see [trusted devices](trusted-devices.md) |
+| Code Length | `quick2fa_code_length` | `6` digits (4–10) | Length of the emailed numeric code |
+| Code Expiry | `quick2fa_code_expiry` | `15` minutes (5–60) | How long an emailed code remains valid before the user must request a new one |
 
 ## Trusted devices
 
 | Setting page label | Option | Default | What it does |
 |--------------------|--------|---------|--------------|
-| Trust Device Duration | `quick2fa_trusted_device_expiry` | `30` days | How long a device stays trusted after the user ticks "Trust this device" |
+| Trust Device Duration | `quick2fa_trusted_device_expiry` | `30` days (1–365) | How long a device stays trusted after the user ticks "Trust this device" |
 
 Trusted devices can be switched off entirely, so that every login session verifies. That switch has no field on the settings page; see [trusted devices → disabling the feature](trusted-devices.md#disabling-the-feature).
 
@@ -36,7 +36,7 @@ Trusted devices can be switched off entirely, so that every login session verifi
 
 | Setting page label | Option | Default | What it does |
 |--------------------|--------|---------|--------------|
-| Auto-Lock Duration | `quick2fa_lockout_duration` | `60` minutes | How long an account stays locked after too many wrong codes |
+| Auto-Lock Duration | `quick2fa_lockout_duration` | `60` minutes (1–1440) | How long an account stays locked after too many wrong codes |
 
 The threshold itself, 5 wrong codes, is fixed rather than a setting. See [account locking](account-locking.md) for the full mechanics.
 
@@ -47,8 +47,8 @@ Quick 2FA can periodically nudge users to change their password. This is separat
 | Setting page label | Option | Default | What it does |
 |--------------------|--------|---------|--------------|
 | Password Reminders | `quick2fa_password_reminders_enabled` | On | Turns the reminder feature on or off |
-| Reminder Period | `quick2fa_password_reminder_period` | `60` days | Password age at which the reminder is shown |
-| Reminder Cooldown | `quick2fa_password_reminder_cooldown` | `1` day | How long to wait before showing the reminder again after the user dismisses it |
+| Reminder Period | `quick2fa_password_reminder_period` | `60` days (1–365) | The reminder is shown once the password is more than this many days old |
+| Reminder Cooldown | `quick2fa_password_reminder_cooldown` | `1` day (1–90) | How long to wait before showing the reminder again after the user dismisses it |
 
 The reminder page tells the user how often to change their password, using the Reminder Period. That text can be replaced with the [`quick2fa_password_intro`](developers/hooks-and-filters.md#quick2fa_password_intro) filter.
 

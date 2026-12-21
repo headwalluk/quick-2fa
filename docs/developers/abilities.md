@@ -25,7 +25,7 @@ Dates are ISO 8601 in UTC (`2026-11-23T09:56:36+00:00`). `null` means none is re
 
 The caller needs `manage_options`, or the capability returned by [`quick2fa_abilities_capability`](hooks-and-filters.md#quick2fa_abilities_capability). A request authenticated by a browser login cookie must also come from a login session that has passed 2FA, when 2FA applies to the caller. Application Password and WP-CLI requests have no browser session and skip that check, as they skip the 2FA redirect.
 
-Refusals are `WP_Error`s: `quick2fa_ability_forbidden` (capability) or `quick2fa_ability_unverified` (2FA), which the Abilities API reports as `ability_invalid_permissions`.
+Refusals are `WP_Error`s: `quick2fa_ability_forbidden` (capability) or `quick2fa_ability_unverified` (2FA). Over REST the error comes back with that code and an HTTP 401 or 403. From PHP, `execute()` returns `ability_invalid_permissions` instead, and WordPress raises a `_doing_it_wrong` notice carrying Quick 2FA's message.
 
 ## `quick-2fa/get-user-security-status`
 
@@ -58,7 +58,7 @@ Refusals are `WP_Error`s: `quick2fa_ability_forbidden` (capability) or `quick2fa
 | Field | Type | Meaning |
 |-------|------|---------|
 | `roles` | string[] | Users with any of these roles. Omitted: users who can `edit_posts` |
-| `password_older_than_days` | integer | Password age, as `password_age_days`, above this |
+| `password_older_than_days` | integer | Password age above this many days, measured to the second, so a user with `password_age_days` equal to the value can match |
 | `no_login_for_days` | integer | No recorded login in this many days, or none at all |
 | `locked_only` | boolean | Locked accounts only |
 | `limit` | integer | 1–200, default 50 |
@@ -74,7 +74,7 @@ Refusals are `WP_Error`s: `quick2fa_ability_forbidden` (capability) or `quick2fa
 
 ## `quick-2fa/get-security-events`
 
-**Input:** `user` (required, as above), `limit` (1–50, default 20), `event_types` (optional list).
+**Input:** `user` (required, as above), `limit` (1–50, default 20), `event_types` (optional list of the event types under [Event logging](../account-locking.md#event-logging); any other value fails input validation).
 
 **Output:** `user_id`, and `events`, newest first. Each event has:
 
@@ -82,7 +82,7 @@ Refusals are `WP_Error`s: `quick2fa_ability_forbidden` (capability) or `quick2fa
 |-------|------|---------|
 | `event_type` | string | One of the types in [account locking](../account-locking.md#event-logging) |
 | `time` | date or null | |
-| `details` | object | Only the fields the event recorded, from: `source`, `reason` (at most 200 characters), `attempts`, `success`, `device_count`, `locked_until` (`null` for a permanent lock), `actor_user_id` (the administrator who acted) |
+| `details` | object | Only the fields the event recorded, from: `source` and `reason` (each at most 200 characters), `attempts`, `success`, `device_count`, `locked_until` (`null` for a permanent lock), `actor_user_id` (the administrator who acted) |
 | `ip_metadata` | null | Reserved for non-identifying IP details, such as a country; always `null` for now |
 
 The stored IP address, user agent, email address and device key are never returned.

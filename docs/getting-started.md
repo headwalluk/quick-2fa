@@ -22,10 +22,10 @@
 ### Standard plugin
 
 1. Download `quick-2fa.zip` from the [latest release](https://github.com/headwalluk/quick-2fa/releases/latest)
-2. WordPress admin → Plugins → Add New → Upload Plugin → choose the zip → Install Now → Activate
-3. *(Optional)* Settings → Quick 2FA to tune the defaults
+2. WordPress admin → Plugins → Add New Plugin → Upload Plugin → choose the zip → Install Now → Activate
+3. *(Optional)* Settings → Quick 2FA, or the **Settings** link in Quick 2FA's row on the Plugins screen, to tune the defaults
 
-After install, the plugin will receive future updates automatically via the bundled GitHub updater. No additional configuration needed.
+After install, the plugin is offered future updates through the bundled GitHub updater, on the Plugins and Updates screens like any other plugin. They install automatically only if auto-updates are turned on for it. No additional configuration needed.
 
 ### Must-Use plugin
 

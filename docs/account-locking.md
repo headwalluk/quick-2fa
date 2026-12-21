@@ -24,7 +24,7 @@ Anyone who can edit users can lock or unlock an account:
 - **From the admin UI:** Users → All Users → the **Lock Out** and **Unlock** row actions
 - **From WP-CLI:** `wp quick-2fa lock <user>` and `wp quick-2fa unlock <user>`
 
-A manual lock ends all of the account's sessions straight away. If the lock can't be saved or a session is still live afterwards, the Users screen and WP-CLI say which, and WP-CLI exits with an error. It is effectively **permanent**: it is set to expire 200 years ahead, and it lasts until someone unlocks the account. A lock never shortens one already in place, so wrong codes entered against a manually locked account can't turn the manual lock into an automatic one. The **Lock Status** column on the Users screen shows "Locked out until …" for an automatic lock and "Locked out (manual)" for a manual one.
+A manual lock ends all of the account's sessions straight away. If the lock can't be saved or a session is still live afterwards, the Users screen and WP-CLI say which, and WP-CLI exits with an error. It is effectively **permanent**: it is set to expire 200 years ahead, and it lasts until someone unlocks the account. A lock never shortens one already in place, so wrong codes entered against a manually locked account can't turn the manual lock into an automatic one. The **Lock Status** column on the Users screen shows "Locked out until …" for an automatic lock and "Locked out (manual)" for a manual one. The column sorts, and the Users screen has **Locked Out** and **Not Locked Out** views.
 
 Unlocking by hand, from either place, also resets the account's failed-attempt count, because someone is deliberately restoring access. A timed lock that simply runs out leaves the count where it was, so an attacker who waits out the lock gets no fresh set of guesses against the same code. Sending a new code resets the count.
 
@@ -56,7 +56,7 @@ See [troubleshooting → I am locked out of my own site](troubleshooting.md#i-am
 
 ## Rate limit on sending codes
 
-Separately from wrong codes, each user can be sent at most **3 codes per 15-minute window**, counted from the first code sent. This stops anyone, attacker or confused user, from flooding the user's inbox. Reloading the verification page reuses the current code and doesn't count; the **Resend Code** button always sends a new one and does. Once the limit is reached, the button is hidden until the window ends, but the code box stays, so the last code sent can still be entered.
+Separately from wrong codes, each user can be sent at most **3 codes per 15-minute window**, counted from the first code sent. This stops anyone, attacker or confused user, from flooding the user's inbox. Reloading the verification page reuses the current code and doesn't count; the **Resend Code** button always sends a new one and does. Once the limit is reached, the page says how long is left and hides the button, but the code box stays, so the last code sent can still be entered. Reloading the page shows the button again; using it before the window ends only repeats the message.
 
 The limit is per user, not per session, so someone with the password can use up the legitimate user's allowance. That is an accepted trade-off.
 
