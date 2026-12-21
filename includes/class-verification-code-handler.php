@@ -235,23 +235,29 @@ class Verification_Code_Handler {
 	}
 
 	/**
-	 * Lock the account and build the matching error.
+	 * Lock the account, retire the exhausted code, and build the matching error.
 	 *
-	 * Both exhausted-attempt paths in verify() did this identically, so the
-	 * message and the lock could drift apart.
+	 * The code goes only once the lock is saved: until then, submitting it again
+	 * must still lock. The attempt count stays, for the status reports.
 	 *
 	 * @since 1.3.0
+	 * @since 1.10.0 Added $hash; removes the code, so it can't lock the account again after the lock ends.
 	 * @param Account_Security_Handler $security Handler for this user.
+	 * @param string                   $hash     Hash of the exhausted code. A newer code is left alone.
 	 * @return \WP_Error
 	 */
-	private function lock_and_build_error( Account_Security_Handler $security ): \WP_Error {
-		$security->lock_account(
+	private function lock_and_build_error( Account_Security_Handler $security, string $hash ): \WP_Error {
+		$is_lock_stored = $security->lock_account(
 			null,
 			array(
 				'source' => 'verification',
 				'reason' => 'failed_attempts',
 			)
 		);
+
+		if ( $is_lock_stored ) {
+			delete_user_meta( $this->user_id, META_CODE_HASH, $hash );
+		}
 
 		return new \WP_Error(
 			'too_many_attempts',
@@ -321,7 +327,7 @@ class Verification_Code_Handler {
 		$attempt_number = $this->reserve_attempt();
 
 		if ( 0 === $attempt_number ) {
-			return $this->lock_and_build_error( $security );
+			return $this->lock_and_build_error( $security, $hash );
 		}
 
 		// Main check: compare submitted code against the stored hash.
@@ -349,7 +355,7 @@ class Verification_Code_Handler {
 					)
 				);
 			} else {
-				$result = $this->lock_and_build_error( $security );
+				$result = $this->lock_and_build_error( $security, $hash );
 			}
 		} elseif ( ! $this->discard_code( $hash ) ) {
 			// A simultaneous request with the same code consumed it first.
