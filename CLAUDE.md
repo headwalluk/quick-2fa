@@ -8,6 +8,13 @@ Follows the **headwall-wp-plugin** skill, which holds the shared conventions: PH
 templates, logging, comments, public-contract rules, testing, release and the GitHub updater.
 Load it before working on this plugin. This file holds only what is specific to Quick 2FA.
 
+## Project tracking
+
+This repo is tracked in HISP Projects, project 52. Use the `hisp-projects` skill: read the
+bundle at the start of a session, keep items ticked as work lands, and edit planning pages in
+HISP rather than in files. Check the open items before starting work: one may already cover the
+file you are about to touch. `dev-notes/` holds only the test harnesses and the archived notes.
+
 ## Project Overview
 
 Quick 2FA is a WordPress plugin providing email-based two-factor authentication for admin access. It intercepts login via `admin_init` (priority 1) and redirects unverified users to `wp-login.php?q2fa=verify`. It is designed to be non-breaking — REST API, WP-CLI, AJAX, cron, and XML-RPC requests bypass 2FA checks.
@@ -88,7 +95,7 @@ before a release and after any change to high-impact code.
 - **Code storage:** hashed with `wp_hash_password()`, verified with `wp_check_password()` — never store plaintext
 - **Rate limiting:** at most 3 codes per user per 15 minutes (`RATE_LIMIT_CODE_GENERATION_MAX` / `_WINDOW`)
 - **Account locking:** the 5th failed attempt against a code locks the account (`RATE_LIMIT_VERIFICATION_MAX`) and, once the lock is saved, removes the code; storing a new code resets the count. The lock lasts for the *Lockout duration* setting (`OPTION_LOCKOUT_DURATION`, 60 minutes by default)
-- **Device trust:** a random token set as a secure cookie (`HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS); only the token's SHA-256 is stored in user meta, expiring after a configurable TTL. Identity is the cookie, **not** IP/User-Agent (those churn on real connections and are log-only). See `dev-notes/00-project-tracker.md` (v1.2.0) and `docs/trusted-devices.md`
+- **Device trust:** a random token set as a secure cookie (`HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS); only the token's SHA-256 is stored in user meta, expiring after a configurable TTL. Identity is the cookie, **not** IP/User-Agent (those churn on real connections and are log-only). See `docs/trusted-devices.md`
 - **Per-session verification:** a successful `verify()` stamps `SESSION_KEY_VERIFIED` into the current WordPress login session (`WP_Session_Tokens`). With trusted devices disabled that stamp is the check, so each new login session is challenged once. With them enabled, a stamp younger than the verification period also passes, so revoking devices doesn't re-challenge a session that has just verified. `Password_Reminder_Handler::maintain_session()` reissues the auth cookie for the same token, so a password change keeps the stamp
 - **A password change revokes every trusted device, and stamps and logs the change**, by any route: `wp_set_password` covers resets and the reminder page, `profile_update` covers the profile page and `wp user update`. Both reach `Plugin::record_password_change()`. Newer WordPress fires both hooks for one profile change, and fires `wp_set_password` on user creation and on a login-time rehash: `$old_user_data` (6.7+) shows the password unchanged in the last two, so nothing is recorded, and a per-request flag stops the double record. The session that made the change stays verified; every device needs a code at its next login
 - **Session management:** on a password change from the reminder page, destroy other sessions via `WP_Session_Tokens::destroy_others()` while keeping current session alive
@@ -162,9 +169,6 @@ updater's repository is `UPDATER_GITHUB_REPO` in `constants.php`.
 
 `dev-notes/` (private, untracked):
 
-- `dev-notes/00-project-tracker.md` — milestones, open design questions, deferred features
-- `dev-notes/02-snagging-list.md` — small agreed items awaiting a convenient moment. Check it
-  before starting work: an item there may already cover the file you are about to touch
 - `dev-notes/archive/` — superseded material kept for reference. Archived, not authoritative
 - `dev-notes/testing/` — the harnesses
 
