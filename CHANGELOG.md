@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **A Settings link on the Plugins screen.** Quick 2FA's row now links straight to its settings page, ahead of Deactivate, for users who can manage options.
+
 ### Fixed
 
 - **"View details" always has a description.** For a GitHub release with no release notes, the updater gave WordPress no sections at all, so the dialog was blank and logged PHP warnings. The changelog tab still appears only when there are notes.

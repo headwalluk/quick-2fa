@@ -428,6 +428,29 @@ class Settings {
 	}
 
 	/**
+	 * Add a Settings link first in the plugin's row on the Plugins screen.
+	 *
+	 * @since 1.9.3
+	 *
+	 * @param mixed $action_links The row's action links.
+	 *
+	 * @return mixed
+	 */
+	public function add_settings_action_link( mixed $action_links ): mixed {
+		if ( ! is_array( $action_links ) || ! current_user_can( 'manage_options' ) ) {
+			return $action_links;
+		}
+
+		$settings_link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'options-general.php?page=' . SETTINGS_PAGE_SLUG ) ),
+			esc_html_x( 'Settings', 'plugin action link', 'quick-2fa' )
+		);
+
+		return array_merge( array( 'settings' => $settings_link ), $action_links );
+	}
+
+	/**
 	 * Register every setting that has a field on the settings page.
 	 *
 	 * @since 1.0.0

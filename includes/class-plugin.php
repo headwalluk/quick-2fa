@@ -101,6 +101,7 @@ class Plugin {
 		add_action( 'updated_option', array( $settings, 'flush_cache' ) );
 		add_action( 'deleted_option', array( $settings, 'flush_cache' ) );
 		add_action( 'admin_menu', array( $settings, 'add_settings_page' ) );
+		add_filter( 'plugin_action_links_' . QUICK_2FA_BASENAME, array( $settings, 'add_settings_action_link' ) );
 		add_action( 'admin_init', array( $settings, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $settings, 'enqueue_scripts' ) );
 
