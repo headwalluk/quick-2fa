@@ -300,6 +300,27 @@ function store_return_url( int $user_id ): void {
 }
 
 /**
+ * Count a user's unexpired trusted devices, without pruning the expired ones.
+ *
+ * @since 1.10.0
+ * @param int $user_id User ID.
+ * @return int Number of devices.
+ */
+function count_unexpired_devices( int $user_id ): int {
+	$trusted_devices = get_user_meta( $user_id, META_TRUSTED_DEVICES, true );
+	$now             = time();
+	$device_count    = 0;
+
+	foreach ( is_array( $trusted_devices ) ? $trusted_devices : array() as $device_expiry ) {
+		if ( (int) $device_expiry > $now ) {
+			++$device_count;
+		}
+	}
+
+	return $device_count;
+}
+
+/**
  * Get and delete return URL.
  *
  * @since 1.0.0
@@ -326,8 +347,8 @@ function get_return_url( int $user_id ): string {
  * After a PHP edit, core requests an admin URL carrying wp_scrape_key and
  * wp_scrape_nonce to check the site still loads; redirecting that request
  * makes core revert the edit with "loopback_request_failed". The nonce is
- * compared against the transient core
- * itself sets, so bare query parameters cannot use this to bypass 2FA.
+ * compared against the transient core itself sets, so bare query parameters
+ * cannot use this to bypass 2FA.
  *
  * @since 1.3.0
  * @return bool True if this is a verified editor loopback request.

@@ -442,17 +442,9 @@ class Abilities {
 		$locked_until      = (int) get_user_meta( $user->ID, META_LOCKED_UNTIL, true );
 		$is_locked         = $locked_until > $now;
 		$is_lock_permanent = $is_locked && $locked_until > $now + PERMANENT_LOCK_THRESHOLD;
-		$trusted_devices   = get_user_meta( $user->ID, META_TRUSTED_DEVICES, true );
-		$device_count      = 0;
 
 		// A stamp equal to the registration time was seeded by get_password_age(), not a real change.
 		$is_change_recorded = $password_changed > 0 && $password_changed !== $registered_time;
-
-		foreach ( is_array( $trusted_devices ) ? $trusted_devices : array() as $device_expiry ) {
-			if ( (int) $device_expiry > $now ) {
-				++$device_count;
-			}
-		}
 
 		return array(
 			'user_id'                  => $user->ID,
@@ -469,7 +461,7 @@ class Abilities {
 			'is_locked'                => $is_locked,
 			'is_lock_permanent'        => $is_lock_permanent,
 			'locked_until'             => $is_locked && ! $is_lock_permanent ? $this->format_time( $locked_until ) : null,
-			'trusted_device_count'     => $device_count,
+			'trusted_device_count'     => count_unexpired_devices( $user->ID ),
 		);
 	}
 

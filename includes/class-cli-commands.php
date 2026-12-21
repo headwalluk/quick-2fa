@@ -361,7 +361,7 @@ class CLI_Commands {
 		$last_verified         = (int) get_user_meta( $user->ID, META_LAST_VERIFIED, true );
 		$last_verified_display = $last_verified > 0 ? human_time_diff( $last_verified ) . ' ago' : 'Never';
 
-		$trusted_devices_count = $this->count_trusted_devices( $user->ID );
+		$trusted_devices_count = count_unexpired_devices( $user->ID );
 
 		$failed_attempts = (int) get_user_meta( $user->ID, META_CODE_ATTEMPTS, true );
 		$status          = array(
@@ -594,7 +594,7 @@ class CLI_Commands {
 	}
 
 	/**
-	 * Count a user's stored trusted devices.
+	 * Count a user's stored trusted devices, expired ones included, as clear-devices removes them all.
 	 *
 	 * @since 1.9.0
 	 * @param int $user_id User ID.
