@@ -1,33 +1,43 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl_NL\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-21T06:58:18+00:00\n"
+"POT-Creation-Date: 2026-06-21T14:16:24+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Quick 2FA 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quick-2fa\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-21T14:16:24+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language: nl_NL\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: quick-2fa\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:3
 msgid "Quick 2FA"
 msgstr "Quick 2FA"
 
+#. Plugin URI of the plugin
+#: quick-2fa.php:4
+msgid "https://headwall-hosting.com/plugins/quick-2fa/"
+msgstr "https://headwall-hosting.com/plugins/quick-2fa/"
+
 #. Description of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:5
 msgid "Lightweight email-based two-factor authentication for WordPress admin access."
 msgstr "Lichtgewicht, op e-mail gebaseerde tweefactorauthenticatie voor toegang tot het WordPress-beheerdersgedeelte."
 
 #. Author of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:9
 msgid "Paul Faulkner"
 msgstr "Paul Faulkner"
+
+#. Author URI of the plugin
+#: quick-2fa.php:10
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
 
 #. translators: %s: User display name
 #: emails/verification-code.php:20
@@ -41,6 +51,14 @@ msgstr "Hallo %s,"
 msgid "Your verification code is: %s"
 msgstr "Uw verificatiecode is: %s"
 
+#. translators: %d: Number of minutes
+#: emails/verification-code.php:34
+#, php-format
+msgid "This code will expire in %d minute."
+msgid_plural "This code will expire in %d minutes."
+msgstr[0] "Deze code verloopt over %d minuut."
+msgstr[1] "Deze code verloopt over %d minuten."
+
 #: emails/verification-code.php:39
 msgid "If you did not request this code, please contact your site administrator immediately."
 msgstr "Als u deze code niet hebt aangevraagd, neem dan onmiddellijk contact op met de beheerder van uw website."
@@ -53,514 +71,6 @@ msgstr "Je verificatiecode"
 msgid "For your security, we need to verify your identity before you can access the admin area."
 msgstr "Omwille van uw veiligheid moeten we uw identiteit verifiëren voordat u toegang krijgt tot het beheerdersgedeelte."
 
-#: includes/class-email-handler.php:59
-msgid "Failed to send verification email. Please contact your site administrator."
-msgstr "Het is niet gelukt om de verificatiemail te versturen. Neem contact op met de beheerder van de site."
-
-#: includes/class-password-reminder-handler.php:134
-msgid "Please enter a password."
-msgstr "Voer een wachtwoord in."
-
-#: includes/class-plugin.php:372
-msgid "Your account has been locked. Please contact your site administrator."
-msgstr "Uw account is geblokkeerd. Neem contact op met de beheerder van de site."
-
-#. translators: %s: Time remaining until unlock
-#: includes/class-plugin.php:376
-#, php-format
-msgid "Your account has been locked. Please try again in %s."
-msgstr "Je account is geblokkeerd. Probeer het over %s nog eens."
-
-#: includes/class-plugin.php:404
-#: includes/class-plugin.php:707
-msgid "Account Locked"
-msgstr "Account geblokkeerd"
-
-#: includes/class-plugin.php:560
-msgid "Invalid action"
-msgstr "Ongeldige actie"
-
-#: includes/class-plugin.php:560
-#: includes/class-plugin.php:610
-#: includes/class-plugin.php:693
-msgctxt "error page title"
-msgid "Error"
-msgstr "Fout"
-
-#: includes/class-plugin.php:620
-#: includes/class-plugin.php:642
-#: includes/class-plugin.php:729
-#: includes/class-plugin.php:742
-msgid "Security check failed. Please try again."
-msgstr "De veiligheidscontrole is mislukt. Probeer het nog eens."
-
-#: includes/class-plugin.php:625
-msgid "Please enter the verification code."
-msgstr "Voer de verificatiecode in."
-
-#: includes/class-plugin.php:649
-msgid "A new verification code has been sent to your email."
-msgstr "Er is een nieuwe verificatiecode naar je e-mailadres verzonden."
-
-#: includes/class-plugin.php:774
-msgid "Your admin area is not protected by two-factor authentication."
-msgstr "Uw beheerdersgedeelte is niet beveiligd met tweefactorauthenticatie."
-
-#: includes/class-plugin.php:776
-msgid "Enable 2FA"
-msgstr "2FA inschakelen"
-
-#: includes/class-settings.php:612
-msgid "Select roles..."
-msgstr "Selecteer rollen..."
-
-#: includes/class-user-management.php:44
-#: includes/class-user-management.php:52
-msgid "Lock Status"
-msgstr "Vergrendelingsstatus"
-
-#: includes/class-user-management.php:81
-msgid "Not locked out"
-msgstr "Niet buitengesloten"
-
-#: includes/class-user-management.php:132
-msgid "Locked Out"
-msgstr "Buiten gesloten"
-
-#: includes/class-user-management.php:144
-msgid "Not Locked Out"
-msgstr "Niet buitengesloten"
-
-#: includes/class-user-management.php:267
-msgctxt "verb; user row action"
-msgid "Unlock"
-msgstr "Ontgrendelen"
-
-#: includes/class-user-management.php:279
-msgctxt "verb; user row action"
-msgid "Lock Out"
-msgstr "Vergrendelen"
-
-#: includes/class-user-management.php:295
-#: includes/class-user-management.php:375
-#: includes/class-user-management.php:661
-#: includes/class-user-management.php:702
-msgid "Security check failed."
-msgstr "De veiligheidscontrole is mislukt."
-
-#: includes/class-user-management.php:299
-#: includes/class-user-management.php:379
-#: includes/class-user-management.php:665
-#: includes/class-user-management.php:706
-msgid "You do not have permission to perform this action."
-msgstr "Je hebt geen toestemming om deze handeling uit te voeren."
-
-#: includes/class-user-management.php:303
-msgid "You cannot lock out your own account."
-msgstr "Je kunt je eigen account niet blokkeren."
-
-#: includes/class-user-management.php:308
-#: includes/class-user-management.php:384
-#: includes/class-user-management.php:670
-#: includes/class-user-management.php:711
-msgid "Invalid user."
-msgstr "Ongeldige gebruiker."
-
-#. translators: %s: Username
-#: includes/class-user-management.php:328
-#, php-format
-msgid "User %s has been locked out."
-msgstr "Gebruiker %s is geblokkeerd."
-
-#. translators: %s: Username
-#: includes/class-user-management.php:401
-#, php-format
-msgid "User %s has been unlocked."
-msgstr "Gebruiker %s is ontgrendeld."
-
-#: includes/class-user-management.php:504
-msgid "Locked out (manual)"
-msgstr "Vergrendeld (handmatig)"
-
-#. translators: %s: Formatted date and time
-#: includes/class-user-management.php:515
-#, php-format
-msgid "Locked out until %s"
-msgstr "Vergrendeld tot %s"
-
-#: includes/class-verification-code-handler.php:117
-msgid "Too many verification codes requested. Please wait a few more seconds before requesting another code."
-msgstr "Er zijn te veel verificatiecodes aangevraagd. Wacht nog een paar seconden voordat je een nieuwe code aanvraagt."
-
-#: includes/class-verification-code-handler.php:207
-msgid "User not found."
-msgstr "Gebruiker niet gevonden."
-
-#: includes/class-verification-code-handler.php:297
-#: includes/class-verification-code-handler.php:356
-msgid "No verification code found. Please request a new code."
-msgstr "Er is geen verificatiecode gevonden. Vraag een nieuwe code aan."
-
-#: includes/class-verification-code-handler.php:258
-msgid "Too many failed verification attempts. Your account has been temporarily locked for security."
-msgstr "Er zijn te veel mislukte verificatiepogingen gedaan. Je account is om veiligheidsredenen tijdelijk geblokkeerd."
-
-#. translators: %d: number of attempts remaining
-#: includes/class-verification-code-handler.php:347
-#, php-format
-msgid "Invalid verification code. You have %d attempt remaining."
-msgid_plural "Invalid verification code. You have %d attempts remaining."
-msgstr[0] "Ongeldige verificatiecode. Je hebt nog %d poging over."
-msgstr[1] "Ongeldige verificatiecode. Je hebt nog %d pogingen over."
-
-#: views/password-page.php:31
-msgid "Update Your Password"
-msgstr "Uw wachtwoord bijwerken"
-
-#: views/password-page.php:55
-msgid "It's been over a year since you last changed your password. For your security, we recommend updating it regularly."
-msgstr "Het is al meer dan een jaar geleden dat u uw wachtwoord voor het laatst hebt gewijzigd. Voor uw veiligheid raden wij u aan dit regelmatig te wijzigen."
-
-#: views/password-page.php:87
-msgid "New Password:"
-msgstr "Nieuw wachtwoord:"
-
-#: views/password-page.php:96
-msgid "Show password"
-msgstr "Wachtwoord weergeven"
-
-#: views/password-page.php:97
-msgid "Hide password"
-msgstr "Wachtwoord verbergen"
-
-#: views/password-page.php:102
-msgid "A strong password has been generated for you. You can use it as-is or change it to your own."
-msgstr "Er is een sterk wachtwoord voor je aangemaakt. Je kunt het zo gebruiken of het aanpassen naar je eigen voorkeur."
-
-#: views/password-page.php:107
-msgid "Update Password"
-msgstr "Wachtwoord bijwerken"
-
-#: views/password-page.php:116
-msgid "Remind Me Later"
-msgstr "Herinner me er later aan"
-
-#: views/password-page.php:123
-#: views/verification-page.php:103
-msgid "&larr; Log out"
-msgstr "&larr; Uitloggen"
-
-#: views/profile-trusted-devices.php:17
-msgid "Two-Factor Authentication"
-msgstr "Tweefactorauthenticatie"
-
-#: views/profile-trusted-devices.php:19
-msgid "Trusted Devices"
-msgstr "Vertrouwde apparaten"
-
-#: views/profile-trusted-devices.php:23
-msgid "No trusted devices."
-msgstr "Geen vertrouwde apparaten."
-
-#. translators: %d: number of trusted devices
-#: views/profile-trusted-devices.php:26
-#, php-format
-msgid "You have %d trusted device."
-msgid_plural "You have %d trusted devices."
-msgstr[0] "Je hebt %d vertrouwd apparaat."
-msgstr[1] "Je hebt %d vertrouwde apparaten."
-
-#: views/profile-trusted-devices.php:30
-msgctxt "table column header"
-msgid "Device"
-msgstr "Apparaat"
-
-#: views/profile-trusted-devices.php:31
-msgctxt "table column header; when device trust expires"
-msgid "Expires"
-msgstr "Vervalt"
-
-#: views/profile-trusted-devices.php:32
-msgctxt "table column header"
-msgid "Actions"
-msgstr "Acties"
-
-#. translators: %d: device number
-#: views/profile-trusted-devices.php:53
-#, php-format
-msgid "Device #%d"
-msgstr "Apparaat #%d"
-
-#: views/profile-trusted-devices.php:55
-msgid "This Device"
-msgstr "Dit apparaat"
-
-#. translators: %d: number of days until expiry
-#: views/profile-trusted-devices.php:63
-#, php-format
-msgid "In %d day"
-msgid_plural "In %d days"
-msgstr[0] "Over %d dag"
-msgstr[1] "Over %d dagen"
-
-#: views/profile-trusted-devices.php:66
-msgctxt "device trust expires today"
-msgid "Today"
-msgstr "Vandaag"
-
-#: views/profile-trusted-devices.php:74
-msgctxt "verb; button to revoke a trusted device"
-msgid "Revoke"
-msgstr "Intrekken"
-
-#: views/profile-trusted-devices.php:97
-msgid "Revoke All Devices"
-msgstr "Alle apparaten intrekken"
-
-#: views/profile-trusted-devices.php:103
-msgid "Revoking devices will require re-verification from those devices on the next login."
-msgstr "Als apparaten worden ingetrokken, moeten deze bij de volgende aanmelding opnieuw worden geverifieerd."
-
-#: views/settings-page.php:58
-#: views/settings-page.php:59
-msgid "2FA Mode"
-msgstr "2FA-modus"
-
-#: views/settings-page.php:66
-msgctxt "2FA mode option label"
-msgid "Disabled"
-msgstr "Uitgeschakeld"
-
-#: views/settings-page.php:67
-msgid "Two-factor authentication is disabled. Not recommended for production sites."
-msgstr "Tweefactorauthenticatie is uitgeschakeld. Dit wordt niet aanbevolen voor productiesites."
-
-#: views/settings-page.php:75
-msgid "Enabled for all users"
-msgstr "Ingeschakeld voor alle gebruikers"
-
-#: views/settings-page.php:76
-msgid "All users, including subscribers, will be required to verify their identity."
-msgstr "Alle gebruikers, inclusief abonnees, zullen hun identiteit moeten verifiëren."
-
-#: views/settings-page.php:84
-msgid "Enabled for specific roles"
-msgstr "Ingeschakeld voor specifieke rollen"
-
-#: views/settings-page.php:85
-msgid "Only users with selected roles will be required to verify their identity."
-msgstr "Alleen gebruikers met bepaalde rollen moeten hun identiteit verifiëren."
-
-#: views/settings-page.php:93
-msgid "Protected Roles"
-msgstr "Beschermde rollen"
-
-#: views/settings-page.php:112
-msgid "Select which user roles require two-factor authentication."
-msgstr "Geef aan voor welke gebruikersrollen tweefactorauthenticatie vereist is."
-
-#: views/settings-page.php:117
-msgid "Verification Period"
-msgstr "Controleperiode"
-
-#: views/settings-page.php:120
-#: views/settings-page.php:147
-#: views/settings-page.php:210
-#: views/settings-page.php:219
-msgctxt "unit suffix after a number input"
-msgid "days"
-msgstr "dagen"
-
-#: views/settings-page.php:126
-msgid "Code Length"
-msgstr "Codelengte"
-
-#: views/settings-page.php:129
-msgctxt "unit suffix after a number input"
-msgid "digits"
-msgstr "cijfers"
-
-#: views/settings-page.php:130
-msgid "Length of the verification code (4-8 digits)."
-msgstr "Lengte van de verificatiecode (4-8 cijfers)."
-
-#: views/settings-page.php:135
-msgid "Code Expiry"
-msgstr "Vervaldatum van de code"
-
-#: views/settings-page.php:138
-#: views/settings-page.php:156
-msgctxt "unit suffix after a number input"
-msgid "minutes"
-msgstr "minuten"
-
-#: views/settings-page.php:139
-msgid "How long verification codes remain valid (5-60 minutes)."
-msgstr "Hoe lang verificatiecodes geldig blijven (5-60 minuten)."
-
-#: views/settings-page.php:144
-msgid "Trust Device Duration"
-msgstr "Vertrouwensduur van het apparaat"
-
-#: views/settings-page.php:148
-msgid "How long a trusted device remains trusted before requiring 2FA again (1-365 days)."
-msgstr "Hoe lang een vertrouwd apparaat als vertrouwd blijft voordat er opnieuw 2FA vereist is (1–365 dagen)."
-
-#: views/settings-page.php:153
-msgid "Auto-Lock Duration"
-msgstr "Duur van de automatische vergrendeling"
-
-#: views/settings-page.php:157
-msgid "Duration to lock accounts after too many failed verification attempts (1-1440 minutes = 1 minute to 24 hours)."
-msgstr "De tijdsduur waarna accounts worden geblokkeerd na te veel mislukte verificatiepogingen (1-1440 minuten = 1 minuut tot 24 uur)."
-
-#: views/settings-page.php:163
-msgid "Email Settings"
-msgstr "E-mailinstellingen"
-
-#: views/settings-page.php:168
-msgid "From Name"
-msgstr "Van Naam"
-
-#: views/settings-page.php:171
-msgid "The name that appears in the \"From\" field of verification emails."
-msgstr "De naam die wordt weergegeven in het veld ‘Van’ van verificatiemails."
-
-#: views/settings-page.php:176
-msgid "From Address"
-msgstr "Van: Adres"
-
-#: views/settings-page.php:179
-msgid "The email address that appears in the \"From\" field of verification emails."
-msgstr "Het e-mailadres dat wordt weergegeven in het veld „Van” van verificatiemails."
-
-#: views/settings-page.php:184
-msgid "Email Subject"
-msgstr "Onderwerp van de e-mail"
-
-#: views/settings-page.php:187
-msgid "Subject line for verification emails."
-msgstr "Onderwerpregel voor verificatiemails."
-
-#: views/settings-page.php:193
-msgid "Password Reminder Settings"
-msgstr "Instellingen voor wachtwoordherinnering"
-
-#: views/settings-page.php:198
-msgid "Password Reminders"
-msgstr "Wachtwoordherinneringen"
-
-#: views/settings-page.php:201
-msgid "Enable password change reminders"
-msgstr "Herinneringen voor het wijzigen van het wachtwoord inschakelen"
-
-#: views/settings-page.php:202
-msgid "Periodically remind users to update their passwords."
-msgstr "Herinner gebruikers regelmatig eraan hun wachtwoorden te wijzigen."
-
-#: views/settings-page.php:207
-msgid "Reminder Period"
-msgstr "Herinneringsperiode"
-
-#: views/settings-page.php:211
-msgid "Remind users to change their password after this many days (30-365 days)."
-msgstr "Herinner gebruikers eraan hun wachtwoord na dit aantal dagen (30-365 dagen) te wijzigen."
-
-#: views/settings-page.php:216
-msgid "Reminder Cooldown"
-msgstr "Herinneringswachttijd"
-
-#: views/settings-page.php:220
-msgid "Wait this many days before showing the reminder again if dismissed (1-90 days)."
-msgstr "Wacht dit aantal dagen voordat de herinnering opnieuw wordt weergegeven als deze is gesloten (1-90 dagen)."
-
-#: views/verification-page.php:31
-#: views/verification-page.php:60
-msgid "Account Verification Required"
-msgstr "Accountverificatie vereist"
-
-#: views/verification-page.php:63
-msgid "Please enter the verification code sent to your email."
-msgstr "Voer de verificatiecode in die naar je e-mailadres is verzonden."
-
-#: views/verification-page.php:69
-msgid "Verification Code:"
-msgstr "Verificatiecode:"
-
-#. translators: %d: number of days
-#: views/verification-page.php:80
-#, php-format
-msgid "Trust this device for %d day"
-msgid_plural "Trust this device for %d days"
-msgstr[0] "Vertrouw dit apparaat %d dag"
-msgstr[1] "Vertrouw dit apparaat %d dagen"
-
-#: views/verification-page.php:87
-msgctxt "verb; submit button label"
-msgid "Verify"
-msgstr "Controleren"
-
-#: views/verification-page.php:96
-msgid "Resend Code"
-msgstr "Code opnieuw verzenden"
-
-#. translators: %d: Number of minutes
-#: emails/verification-code.php:34
-#, php-format
-msgid "This code will expire in %d minute."
-msgid_plural "This code will expire in %d minutes."
-msgstr[0] "Deze code verloopt over %d minuut."
-msgstr[1] "Deze code verloopt over %d minuten."
-
-#. translators: %d: minimum number of characters required in a password
-#: includes/class-password-reminder-handler.php:141
-#, php-format
-msgid "Password must be at least %d character long."
-msgid_plural "Password must be at least %d characters long."
-msgstr[0] "Het wachtwoord moet minimaal %d tekens lang zijn."
-msgstr[1] "Het wachtwoord moet uit minimaal %d tekens bestaan."
-
-#: includes/class-plugin.php:609
-#: includes/class-plugin.php:692
-msgid "Your user account could not be loaded. Please sign in again."
-msgstr "Uw gebruikersaccount kon niet worden geladen. Log alstublieft opnieuw in."
-
-#. translators: %d: number of minutes to wait
-#: includes/class-verification-code-handler.php:123
-#, php-format
-msgid "Too many verification codes requested. Please wait %d minute before requesting another code."
-msgid_plural "Too many verification codes requested. Please wait %d minutes before requesting another code."
-msgstr[0] "Er zijn te veel verificatiecodes aangevraagd. Wacht %d minuut voordat u een nieuwe code aanvraagt."
-msgstr[1] "Er zijn te veel verificatiecodes aangevraagd. Wacht %d minuten voordat u een nieuwe code aanvraagt."
-
-#. translators: %d: number of minutes until unlock
-#: includes/class-verification-code-handler.php:283
-#, php-format
-msgid "Your account has been temporarily locked due to too many failed attempts. Please try again in %d minute."
-msgid_plural "Your account has been temporarily locked due to too many failed attempts. Please try again in %d minutes."
-msgstr[0] "Uw account is tijdelijk geblokkeerd vanwege te veel mislukte pogingen. Probeer het over %d minuut opnieuw."
-msgstr[1] "Uw account is tijdelijk geblokkeerd vanwege te veel mislukte pogingen. Probeer het over %d minuten opnieuw."
-
-#. translators: %d: number of minutes until expiry
-#: includes/class-verification-code-handler.php:309
-#, php-format
-msgid "Your verification code has expired. Codes are valid for %d minute. Please request a new code."
-msgid_plural "Your verification code has expired. Codes are valid for %d minutes. Please request a new code."
-msgstr[0] "Uw verificatiecode is verlopen. Codes zijn %d minuut geldig. Vraag een nieuwe code aan."
-msgstr[1] "Uw verificatiecode is verlopen. Codes zijn %d minuten geldig. Vraag een nieuwe code aan."
-
-#. translators: %d: number of days since last password change
-#: views/password-page.php:59
-#, php-format
-msgid "It's been %d day since you last changed your password. For your security, we recommend updating it regularly."
-msgid_plural "It's been %d days since you last changed your password. For your security, we recommend updating it regularly."
-msgstr[0] "Het is %d dag geleden dat u uw wachtwoord voor het laatst hebt gewijzigd. Voor uw veiligheid raden wij u aan dit regelmatig bij te werken."
-msgstr[1] "Het is %d dagen geleden dat u uw wachtwoord voor het laatst hebt gewijzigd. Voor uw veiligheid raden wij u aan het regelmatig bij te werken."
-
-#: views/settings-page.php:121
-msgid "How long a verification trusts the device when \"Trust this device\" is left unticked (1-365 days). Not used when trusted devices are disabled."
-msgstr "Hoe lang een verificatie het apparaat vertrouwt wanneer het vakje ‘Dit apparaat vertrouwen’ niet is aangevinkt (1–365 dagen). Wordt niet gebruikt wanneer vertrouwde apparaten zijn uitgeschakeld."
-
 #. translators: %d: number of days between password changes, from the Reminder Period setting
 #: functions-private.php:157
 #, php-format
@@ -568,45 +78,6 @@ msgid "Regular password changes help keep your account secure. We recommend upda
 msgid_plural "Regular password changes help keep your account secure. We recommend updating your password every %d days."
 msgstr[0] "Het regelmatig wijzigen van uw wachtwoord helpt uw account veilig te houden. We raden u aan uw wachtwoord elke %d dag te wijzigen."
 msgstr[1] "Het regelmatig wijzigen van uw wachtwoord helpt uw account veilig te houden. We raden u aan uw wachtwoord om de %d dagen te wijzigen."
-
-#: views/settings-page.php:242
-msgctxt "settings section heading"
-msgid "Uninstall"
-msgstr "Verwijderen"
-
-#: views/settings-page.php:247
-msgid "Plugin Data"
-msgstr "Gegevensplug-in"
-
-#: views/settings-page.php:250
-msgid "Delete all plugin data when uninstalled"
-msgstr "Verwijder alle plug-in-gegevens bij het verwijderen van de plug-in"
-
-#: views/settings-page.php:251
-msgid "When the plugin is deleted from the Plugins screen, also delete its settings, account locks, trusted devices, event logs and last-login records. Deactivating the plugin never deletes anything."
-msgstr "Wanneer de plug-in uit het scherm ‘Plug-ins’ wordt verwijderd, moeten ook de instellingen, accountvergrendelingen, vertrouwde apparaten, gebeurtenislogboeken en gegevens over de laatste aanmeldingen worden verwijderd. Bij het deactiveren van de plug-in wordt nooit iets verwijderd."
-
-#. Plugin URI of the plugin
-#: quick-2fa.php
-msgid "https://headwall-hosting.com/plugins/quick-2fa/"
-msgstr "https://headwall-hosting.com/plugins/quick-2fa/"
-
-#. Author URI of the plugin
-#: quick-2fa.php
-msgid "https://headwall-hosting.com/a-web-guys-blog/"
-msgstr "https://headwall-hosting.com/a-web-guys-blog/"
-
-#. translators: %s is the plugin name, Quick 2FA
-#: includes/class-plugin.php:773
-#, php-format
-msgid "%s is currently disabled."
-msgstr "%s is momenteel uitgeschakeld."
-
-#. translators: %s is the plugin name, Quick 2FA
-#: includes/class-settings.php:422
-#, php-format
-msgid "%s Settings"
-msgstr "%s-instellingen"
 
 #: includes/class-abilities.php:66
 msgid "Read-only queries about two-factor authentication, passwords and account security."
@@ -730,47 +201,162 @@ msgstr "Context van de gebeurtenis: bron, reden, pogingen, succes, aantal appara
 msgid "Reserved for non-identifying IP metadata such as country; always null in this version."
 msgstr "Voorbehouden voor niet-identificeerbare IP-metadata, zoals het land; in deze versie altijd null."
 
-#: views/settings-page.php:226
-msgctxt "settings section heading; AI software assistants"
-msgid "AI Agents"
-msgstr "AI-agenten"
+#: includes/class-account-security-handler.php:675
+msgid "The trusted devices could not be removed. Please try again."
+msgstr "De vertrouwde apparaten konden niet worden verwijderd. Probeer het nog eens."
 
-#: views/settings-page.php:231
-msgctxt "settings field label; the WordPress Abilities API feature"
-msgid "Abilities API"
-msgstr "Abilities API"
+#: includes/class-email-handler.php:59
+msgid "Failed to send verification email. Please contact your site administrator."
+msgstr "Het is niet gelukt om de verificatiemail te versturen. Neem contact op met de beheerder van de site."
 
-#: views/settings-page.php:234
-msgid "Let AI agents query account security"
-msgstr "Laat AI-agenten de beveiliging van accounts controleren"
+#: includes/class-password-reminder-handler.php:134
+msgid "Please enter a password."
+msgstr "Voer een wachtwoord in."
 
-#: views/settings-page.php:235
-msgid "Lets an administrator's AI agent ask when users last changed their password, logged in or verified, whether accounts are locked, and for recent security events. Read-only: an agent can never lock, unlock or change anything through Quick 2FA. IP addresses and email addresses are never returned."
-msgstr "Hiermee kan de AI-agent van een beheerder vragen wanneer gebruikers voor het laatst hun wachtwoord hebben gewijzigd, zich hebben aangemeld of geverifieerd, of accounts zijn geblokkeerd en wat de recente beveiligingsgebeurtenissen zijn. Alleen-lezen: een agent kan via Quick 2FA nooit iets blokkeren, deblokkeren of wijzigen. IP-adressen en e-mailadressen worden nooit weergegeven."
-
-#: views/settings-page.php:236
-msgid "Needs WordPress 6.9 or later; this site's WordPress has no Abilities API."
-msgstr "Vereist WordPress 6.9 of hoger; de WordPress-installatie van deze site beschikt niet over de Abilities API."
+#. translators: %d: minimum number of characters required in a password
+#: includes/class-password-reminder-handler.php:141
+#, php-format
+msgid "Password must be at least %d character long."
+msgid_plural "Password must be at least %d characters long."
+msgstr[0] "Het wachtwoord moet minimaal %d tekens lang zijn."
+msgstr[1] "Het wachtwoord moet uit minimaal %d tekens bestaan."
 
 #: includes/class-password-reminder-handler.php:151
 msgid "That password is too long. Please choose a shorter one."
 msgstr "Dat wachtwoord is te lang. Kies alsjeblieft een korter wachtwoord."
 
-#. translators: %s: Username
-#: includes/class-user-management.php:346
+#: includes/class-plugin.php:373
+msgid "Your account has been locked. Please contact your site administrator."
+msgstr "Uw account is geblokkeerd. Neem contact op met de beheerder van de site."
+
+#. translators: %s: Time remaining until unlock
+#: includes/class-plugin.php:377
 #, php-format
-msgid "User %s could not be locked out, because the lock could not be saved. Their sessions have been ended. Please try again."
-msgstr "Gebruiker %s kon niet worden geblokkeerd, omdat de blokkering niet kon worden opgeslagen. Hun sessies zijn beëindigd. Probeer het nog eens."
+msgid "Your account has been locked. Please try again in %s."
+msgstr "Je account is geblokkeerd. Probeer het over %s nog eens."
+
+#: includes/class-plugin.php:406
+#: includes/class-plugin.php:711
+msgid "Account Locked"
+msgstr "Account geblokkeerd"
+
+#: includes/class-plugin.php:564
+msgid "Invalid action"
+msgstr "Ongeldige actie"
+
+#: includes/class-plugin.php:564
+#: includes/class-plugin.php:614
+#: includes/class-plugin.php:697
+msgctxt "error page title"
+msgid "Error"
+msgstr "Fout"
+
+#: includes/class-plugin.php:613
+#: includes/class-plugin.php:696
+msgid "Your user account could not be loaded. Please sign in again."
+msgstr "Uw gebruikersaccount kon niet worden geladen. Log alstublieft opnieuw in."
+
+#: includes/class-plugin.php:624
+#: includes/class-plugin.php:646
+#: includes/class-plugin.php:733
+#: includes/class-plugin.php:746
+msgid "Security check failed. Please try again."
+msgstr "De veiligheidscontrole is mislukt. Probeer het nog eens."
+
+#: includes/class-plugin.php:629
+msgid "Please enter the verification code."
+msgstr "Voer de verificatiecode in."
+
+#: includes/class-plugin.php:653
+msgid "A new verification code has been sent to your email."
+msgstr "Er is een nieuwe verificatiecode naar je e-mailadres verzonden."
+
+#. translators: %s is the plugin name, Quick 2FA
+#: includes/class-plugin.php:777
+#, php-format
+msgid "%s is currently disabled."
+msgstr "%s is momenteel uitgeschakeld."
+
+#: includes/class-plugin.php:778
+msgid "Your admin area is not protected by two-factor authentication."
+msgstr "Uw beheerdersgedeelte is niet beveiligd met tweefactorauthenticatie."
+
+#: includes/class-plugin.php:780
+msgid "Enable 2FA"
+msgstr "2FA inschakelen"
+
+#. translators: %s is the plugin name, Quick 2FA
+#: includes/class-settings.php:422
+#, php-format
+msgid "%s Settings"
+msgstr "%s-instellingen"
+
+#: includes/class-settings.php:447
+msgctxt "plugin action link"
+msgid "Settings"
+msgstr "Instellingen"
+
+#: includes/class-settings.php:635
+msgid "Select roles..."
+msgstr "Selecteer rollen..."
+
+#: includes/class-user-management.php:44
+#: includes/class-user-management.php:52
+msgid "Lock Status"
+msgstr "Vergrendelingsstatus"
+
+#: includes/class-user-management.php:81
+msgid "Not locked out"
+msgstr "Niet buitengesloten"
+
+#: includes/class-user-management.php:132
+msgid "Locked Out"
+msgstr "Buiten gesloten"
+
+#: includes/class-user-management.php:144
+msgid "Not Locked Out"
+msgstr "Niet buitengesloten"
+
+#: includes/class-user-management.php:267
+msgctxt "verb; user row action"
+msgid "Unlock"
+msgstr "Ontgrendelen"
+
+#: includes/class-user-management.php:279
+msgctxt "verb; user row action"
+msgid "Lock Out"
+msgstr "Vergrendelen"
+
+#: includes/class-user-management.php:295
+#: includes/class-user-management.php:375
+#: includes/class-user-management.php:661
+#: includes/class-user-management.php:702
+msgid "Security check failed."
+msgstr "De veiligheidscontrole is mislukt."
+
+#: includes/class-user-management.php:299
+#: includes/class-user-management.php:379
+#: includes/class-user-management.php:665
+#: includes/class-user-management.php:706
+msgid "You do not have permission to perform this action."
+msgstr "Je hebt geen toestemming om deze handeling uit te voeren."
+
+#: includes/class-user-management.php:303
+msgid "You cannot lock out your own account."
+msgstr "Je kunt je eigen account niet blokkeren."
+
+#: includes/class-user-management.php:308
+#: includes/class-user-management.php:384
+#: includes/class-user-management.php:670
+#: includes/class-user-management.php:711
+msgid "Invalid user."
+msgstr "Ongeldige gebruiker."
 
 #. translators: %s: Username
-#: includes/class-user-management.php:410
+#: includes/class-user-management.php:328
 #, php-format
-msgid "User %s could not be unlocked, because the lock could not be removed. Please try again."
-msgstr "Gebruiker %s kon niet worden ontgrendeld, omdat de vergrendeling niet kon worden opgeheven. Probeer het nog eens."
-
-#: includes/class-account-security-handler.php:675
-msgid "The trusted devices could not be removed. Please try again."
-msgstr "De vertrouwde apparaten konden niet worden verwijderd. Probeer het nog eens."
+msgid "User %s has been locked out."
+msgstr "Gebruiker %s is geblokkeerd."
 
 #. translators: %s: Username
 #: includes/class-user-management.php:337
@@ -779,10 +365,38 @@ msgid "User %s has been locked out, but their sessions could not all be ended. P
 msgstr "Gebruiker %s is geblokkeerd, maar niet alle sessies konden worden beëindigd. Probeer het nog eens."
 
 #. translators: %s: Username
+#: includes/class-user-management.php:346
+#, php-format
+msgid "User %s could not be locked out, because the lock could not be saved. Their sessions have been ended. Please try again."
+msgstr "Gebruiker %s kon niet worden geblokkeerd, omdat de blokkering niet kon worden opgeslagen. Hun sessies zijn beëindigd. Probeer het nog eens."
+
+#. translators: %s: Username
 #: includes/class-user-management.php:355
 #, php-format
 msgid "User %s could not be locked out, because the lock could not be saved, and their sessions could not all be ended. Please try again."
 msgstr "Gebruiker %s kon niet worden geblokkeerd, omdat de blokkering niet kon worden opgeslagen en niet alle sessies konden worden beëindigd. Probeer het nogmaals."
+
+#. translators: %s: Username
+#: includes/class-user-management.php:401
+#, php-format
+msgid "User %s has been unlocked."
+msgstr "Gebruiker %s is ontgrendeld."
+
+#. translators: %s: Username
+#: includes/class-user-management.php:410
+#, php-format
+msgid "User %s could not be unlocked, because the lock could not be removed. Please try again."
+msgstr "Gebruiker %s kon niet worden ontgrendeld, omdat de vergrendeling niet kon worden opgeheven. Probeer het nog eens."
+
+#: includes/class-user-management.php:504
+msgid "Locked out (manual)"
+msgstr "Vergrendeld (handmatig)"
+
+#. translators: %s: Formatted date and time
+#: includes/class-user-management.php:515
+#, php-format
+msgid "Locked out until %s"
+msgstr "Vergrendeld tot %s"
 
 #: includes/class-user-management.php:683
 msgid "The trusted device has been revoked."
@@ -799,3 +413,408 @@ msgid "%d trusted device has been revoked."
 msgid_plural "%d trusted devices have been revoked."
 msgstr[0] "%d vertrouwd apparaat is ingetrokken."
 msgstr[1] "Er zijn %d vertrouwde apparaten ingetrokken."
+
+#: includes/class-verification-code-handler.php:117
+msgid "Too many verification codes requested. Please wait a few more seconds before requesting another code."
+msgstr "Er zijn te veel verificatiecodes aangevraagd. Wacht nog een paar seconden voordat je een nieuwe code aanvraagt."
+
+#. translators: %d: number of minutes to wait
+#: includes/class-verification-code-handler.php:123
+#, php-format
+msgid "Too many verification codes requested. Please wait %d minute before requesting another code."
+msgid_plural "Too many verification codes requested. Please wait %d minutes before requesting another code."
+msgstr[0] "Er zijn te veel verificatiecodes aangevraagd. Wacht %d minuut voordat u een nieuwe code aanvraagt."
+msgstr[1] "Er zijn te veel verificatiecodes aangevraagd. Wacht %d minuten voordat u een nieuwe code aanvraagt."
+
+#: includes/class-verification-code-handler.php:207
+msgid "User not found."
+msgstr "Gebruiker niet gevonden."
+
+#: includes/class-verification-code-handler.php:258
+msgid "Too many failed verification attempts. Your account has been temporarily locked for security."
+msgstr "Er zijn te veel mislukte verificatiepogingen gedaan. Je account is om veiligheidsredenen tijdelijk geblokkeerd."
+
+#. translators: %d: number of minutes until unlock
+#: includes/class-verification-code-handler.php:283
+#, php-format
+msgid "Your account has been temporarily locked due to too many failed attempts. Please try again in %d minute."
+msgid_plural "Your account has been temporarily locked due to too many failed attempts. Please try again in %d minutes."
+msgstr[0] "Uw account is tijdelijk geblokkeerd vanwege te veel mislukte pogingen. Probeer het over %d minuut opnieuw."
+msgstr[1] "Uw account is tijdelijk geblokkeerd vanwege te veel mislukte pogingen. Probeer het over %d minuten opnieuw."
+
+#: includes/class-verification-code-handler.php:297
+#: includes/class-verification-code-handler.php:356
+msgid "No verification code found. Please request a new code."
+msgstr "Er is geen verificatiecode gevonden. Vraag een nieuwe code aan."
+
+#. translators: %d: number of minutes until expiry
+#: includes/class-verification-code-handler.php:309
+#, php-format
+msgid "Your verification code has expired. Codes are valid for %d minute. Please request a new code."
+msgid_plural "Your verification code has expired. Codes are valid for %d minutes. Please request a new code."
+msgstr[0] "Uw verificatiecode is verlopen. Codes zijn %d minuut geldig. Vraag een nieuwe code aan."
+msgstr[1] "Uw verificatiecode is verlopen. Codes zijn %d minuten geldig. Vraag een nieuwe code aan."
+
+#. translators: %d: number of attempts remaining
+#: includes/class-verification-code-handler.php:347
+#, php-format
+msgid "Invalid verification code. You have %d attempt remaining."
+msgid_plural "Invalid verification code. You have %d attempts remaining."
+msgstr[0] "Ongeldige verificatiecode. Je hebt nog %d poging over."
+msgstr[1] "Ongeldige verificatiecode. Je hebt nog %d pogingen over."
+
+#: views/password-page.php:31
+msgid "Update Your Password"
+msgstr "Uw wachtwoord bijwerken"
+
+#: views/password-page.php:55
+msgid "It's been over a year since you last changed your password. For your security, we recommend updating it regularly."
+msgstr "Het is al meer dan een jaar geleden dat u uw wachtwoord voor het laatst hebt gewijzigd. Voor uw veiligheid raden wij u aan dit regelmatig te wijzigen."
+
+#. translators: %d: number of days since last password change
+#: views/password-page.php:59
+#, php-format
+msgid "It's been %d day since you last changed your password. For your security, we recommend updating it regularly."
+msgid_plural "It's been %d days since you last changed your password. For your security, we recommend updating it regularly."
+msgstr[0] "Het is %d dag geleden dat u uw wachtwoord voor het laatst hebt gewijzigd. Voor uw veiligheid raden wij u aan dit regelmatig bij te werken."
+msgstr[1] "Het is %d dagen geleden dat u uw wachtwoord voor het laatst hebt gewijzigd. Voor uw veiligheid raden wij u aan het regelmatig bij te werken."
+
+#: views/password-page.php:87
+msgid "New Password:"
+msgstr "Nieuw wachtwoord:"
+
+#: views/password-page.php:96
+msgid "Show password"
+msgstr "Wachtwoord weergeven"
+
+#: views/password-page.php:97
+msgid "Hide password"
+msgstr "Wachtwoord verbergen"
+
+#: views/password-page.php:102
+msgid "A strong password has been generated for you. You can use it as-is or change it to your own."
+msgstr "Er is een sterk wachtwoord voor je aangemaakt. Je kunt het zo gebruiken of het aanpassen naar je eigen voorkeur."
+
+#: views/password-page.php:107
+msgid "Update Password"
+msgstr "Wachtwoord bijwerken"
+
+#: views/password-page.php:116
+msgid "Remind Me Later"
+msgstr "Herinner me er later aan"
+
+#: views/password-page.php:123
+#: views/verification-page.php:103
+msgid "&larr; Log out"
+msgstr "&larr; Uitloggen"
+
+#: views/profile-trusted-devices.php:17
+msgid "Two-Factor Authentication"
+msgstr "Tweefactorauthenticatie"
+
+#: views/profile-trusted-devices.php:19
+msgid "Trusted Devices"
+msgstr "Vertrouwde apparaten"
+
+#: views/profile-trusted-devices.php:23
+msgid "No trusted devices."
+msgstr "Geen vertrouwde apparaten."
+
+#. translators: %d: number of trusted devices
+#: views/profile-trusted-devices.php:26
+#, php-format
+msgid "You have %d trusted device."
+msgid_plural "You have %d trusted devices."
+msgstr[0] "Je hebt %d vertrouwd apparaat."
+msgstr[1] "Je hebt %d vertrouwde apparaten."
+
+#: views/profile-trusted-devices.php:30
+msgctxt "table column header"
+msgid "Device"
+msgstr "Apparaat"
+
+#: views/profile-trusted-devices.php:31
+msgctxt "table column header; when device trust expires"
+msgid "Expires"
+msgstr "Vervalt"
+
+#: views/profile-trusted-devices.php:32
+msgctxt "table column header"
+msgid "Actions"
+msgstr "Acties"
+
+#. translators: %d: device number
+#: views/profile-trusted-devices.php:53
+#, php-format
+msgid "Device #%d"
+msgstr "Apparaat #%d"
+
+#: views/profile-trusted-devices.php:55
+msgid "This Device"
+msgstr "Dit apparaat"
+
+#. translators: %d: number of days until expiry
+#: views/profile-trusted-devices.php:63
+#, php-format
+msgid "In %d day"
+msgid_plural "In %d days"
+msgstr[0] "Over %d dag"
+msgstr[1] "Over %d dagen"
+
+#: views/profile-trusted-devices.php:66
+msgctxt "device trust expires today"
+msgid "Today"
+msgstr "Vandaag"
+
+#: views/profile-trusted-devices.php:74
+msgctxt "verb; button to revoke a trusted device"
+msgid "Revoke"
+msgstr "Intrekken"
+
+#: views/profile-trusted-devices.php:97
+msgid "Revoke All Devices"
+msgstr "Alle apparaten intrekken"
+
+#: views/profile-trusted-devices.php:103
+msgid "Revoking devices will require re-verification from those devices on the next login."
+msgstr "Als apparaten worden ingetrokken, moeten deze bij de volgende aanmelding opnieuw worden geverifieerd."
+
+#: views/settings-page.php:59
+#: views/settings-page.php:60
+msgid "2FA Mode"
+msgstr "2FA-modus"
+
+#: views/settings-page.php:67
+msgctxt "2FA mode option label"
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+#: views/settings-page.php:68
+msgid "Two-factor authentication is disabled. Not recommended for production sites."
+msgstr "Tweefactorauthenticatie is uitgeschakeld. Dit wordt niet aanbevolen voor productiesites."
+
+#: views/settings-page.php:76
+msgid "Enabled for all users"
+msgstr "Ingeschakeld voor alle gebruikers"
+
+#: views/settings-page.php:77
+msgid "All users, including subscribers, will be required to verify their identity."
+msgstr "Alle gebruikers, inclusief abonnees, zullen hun identiteit moeten verifiëren."
+
+#: views/settings-page.php:85
+msgid "Enabled for specific roles"
+msgstr "Ingeschakeld voor specifieke rollen"
+
+#: views/settings-page.php:86
+msgid "Only users with selected roles will be required to verify their identity."
+msgstr "Alleen gebruikers met bepaalde rollen moeten hun identiteit verifiëren."
+
+#: views/settings-page.php:94
+msgid "Protected Roles"
+msgstr "Beschermde rollen"
+
+#: views/settings-page.php:113
+msgid "Select which user roles require two-factor authentication."
+msgstr "Geef aan voor welke gebruikersrollen tweefactorauthenticatie vereist is."
+
+#: views/settings-page.php:118
+msgid "Verification Period"
+msgstr "Controleperiode"
+
+#: views/settings-page.php:123
+#: views/settings-page.php:177
+#: views/settings-page.php:258
+#: views/settings-page.php:276
+msgctxt "unit suffix after a number input"
+msgid "days"
+msgstr "dagen"
+
+#. translators: %1$d and %2$d are the shortest and longest period in days
+#: views/settings-page.php:127
+#, php-format
+msgid "How long a verification trusts the device when \"Trust this device\" is left unticked (%1$d-%2$d days). Not used when trusted devices are disabled."
+msgstr "Hoe lang een verificatie het apparaat vertrouwt wanneer \"Dit apparaat vertrouwen\" niet is aangevinkt (%1$d-%2$d dagen). Wordt niet gebruikt wanneer vertrouwde apparaten zijn uitgeschakeld."
+
+#: views/settings-page.php:136
+msgid "Code Length"
+msgstr "Codelengte"
+
+#: views/settings-page.php:141
+msgctxt "unit suffix after a number input"
+msgid "digits"
+msgstr "cijfers"
+
+#. translators: %1$d and %2$d are the shortest and longest code length in digits
+#: views/settings-page.php:145
+#, php-format
+msgid "Length of the verification code (%1$d-%2$d digits)."
+msgstr "Lengte van de verificatiecode (%1$d-%2$d cijfers)."
+
+#: views/settings-page.php:154
+msgid "Code Expiry"
+msgstr "Vervaldatum van de code"
+
+#: views/settings-page.php:159
+#: views/settings-page.php:195
+msgctxt "unit suffix after a number input"
+msgid "minutes"
+msgstr "minuten"
+
+#. translators: %1$d and %2$d are the shortest and longest expiry in minutes
+#: views/settings-page.php:163
+#, php-format
+msgid "How long verification codes remain valid (%1$d-%2$d minutes)."
+msgstr "Hoe lang blijven verificatiecodes geldig (%1$d-%2$d minuten)?"
+
+#: views/settings-page.php:172
+msgid "Trust Device Duration"
+msgstr "Vertrouwensduur van het apparaat"
+
+#. translators: %1$d and %2$d are the shortest and longest duration in days
+#: views/settings-page.php:181
+#, php-format
+msgid "How long a trusted device remains trusted before requiring 2FA again (%1$d-%2$d days)."
+msgstr "Hoe lang een vertrouwd apparaat als vertrouwd blijft voordat er opnieuw 2FA vereist is (%1$d-%2$d dagen)."
+
+#: views/settings-page.php:190
+msgid "Auto-Lock Duration"
+msgstr "Duur van de automatische vergrendeling"
+
+#. translators: %1$d and %2$d are the shortest and longest duration in minutes
+#: views/settings-page.php:199
+#, php-format
+msgid "Duration to lock accounts after too many failed verification attempts (%1$d-%2$d minutes)."
+msgstr "Tijdsduur waarna accounts worden geblokkeerd na te veel mislukte verificatiepogingen (%1$d-%2$d minuten)."
+
+#: views/settings-page.php:209
+msgid "Email Settings"
+msgstr "E-mailinstellingen"
+
+#: views/settings-page.php:214
+msgid "From Name"
+msgstr "Van Naam"
+
+#: views/settings-page.php:217
+msgid "The name that appears in the \"From\" field of verification emails."
+msgstr "De naam die wordt weergegeven in het veld ‘Van’ van verificatiemails."
+
+#: views/settings-page.php:222
+msgid "From Address"
+msgstr "Van: Adres"
+
+#: views/settings-page.php:225
+msgid "The email address that appears in the \"From\" field of verification emails."
+msgstr "Het e-mailadres dat wordt weergegeven in het veld „Van” van verificatiemails."
+
+#: views/settings-page.php:230
+msgid "Email Subject"
+msgstr "Onderwerp van de e-mail"
+
+#: views/settings-page.php:233
+msgid "Subject line for verification emails."
+msgstr "Onderwerpregel voor verificatiemails."
+
+#: views/settings-page.php:239
+msgid "Password Reminder Settings"
+msgstr "Instellingen voor wachtwoordherinnering"
+
+#: views/settings-page.php:244
+msgid "Password Reminders"
+msgstr "Wachtwoordherinneringen"
+
+#: views/settings-page.php:247
+msgid "Enable password change reminders"
+msgstr "Herinneringen voor het wijzigen van het wachtwoord inschakelen"
+
+#: views/settings-page.php:248
+msgid "Periodically remind users to update their passwords."
+msgstr "Herinner gebruikers regelmatig eraan hun wachtwoorden te wijzigen."
+
+#: views/settings-page.php:253
+msgid "Reminder Period"
+msgstr "Herinneringsperiode"
+
+#. translators: %1$d and %2$d are the shortest and longest period in days
+#: views/settings-page.php:262
+#, php-format
+msgid "Remind users to change their password after this many days (%1$d-%2$d days)."
+msgstr "Herinner gebruikers eraan hun wachtwoord te wijzigen na dit aantal dagen (%1$d-%2$d dagen)."
+
+#: views/settings-page.php:271
+msgid "Reminder Cooldown"
+msgstr "Herinneringswachttijd"
+
+#. translators: %1$d and %2$d are the shortest and longest cooldown in days
+#: views/settings-page.php:280
+#, php-format
+msgid "Wait this many days before showing the reminder again if dismissed (%1$d-%2$d days)."
+msgstr "Wacht dit aantal dagen voordat de herinnering opnieuw wordt weergegeven als deze is gesloten (%1$d-%2$d dagen)."
+
+#: views/settings-page.php:290
+msgctxt "settings section heading; AI software assistants"
+msgid "AI Agents"
+msgstr "AI-agenten"
+
+#: views/settings-page.php:295
+msgctxt "settings field label; the WordPress Abilities API feature"
+msgid "Abilities API"
+msgstr "Abilities API"
+
+#: views/settings-page.php:298
+msgid "Let AI agents query account security"
+msgstr "Laat AI-agenten de beveiliging van accounts controleren"
+
+#: views/settings-page.php:299
+msgid "Lets an administrator's AI agent ask when users last changed their password, logged in or verified, whether accounts are locked, and for recent security events. Read-only: an agent can never lock, unlock or change anything through Quick 2FA. IP addresses and email addresses are never returned."
+msgstr "Hiermee kan de AI-agent van een beheerder vragen wanneer gebruikers voor het laatst hun wachtwoord hebben gewijzigd, zich hebben aangemeld of geverifieerd, of accounts zijn geblokkeerd en wat de recente beveiligingsgebeurtenissen zijn. Alleen-lezen: een agent kan via Quick 2FA nooit iets blokkeren, deblokkeren of wijzigen. IP-adressen en e-mailadressen worden nooit weergegeven."
+
+#: views/settings-page.php:300
+msgid "Needs WordPress 6.9 or later; this site's WordPress has no Abilities API."
+msgstr "Vereist WordPress 6.9 of hoger; de WordPress-installatie van deze site beschikt niet over de Abilities API."
+
+#: views/settings-page.php:306
+msgctxt "settings section heading"
+msgid "Uninstall"
+msgstr "Verwijderen"
+
+#: views/settings-page.php:311
+msgid "Plugin Data"
+msgstr "Gegevensplug-in"
+
+#: views/settings-page.php:314
+msgid "Delete all plugin data when uninstalled"
+msgstr "Verwijder alle plug-in-gegevens bij het verwijderen van de plug-in"
+
+#: views/settings-page.php:315
+msgid "When the plugin is deleted from the Plugins screen, also delete its settings, account locks, trusted devices, event logs and last-login records. Deactivating the plugin never deletes settings or user data."
+msgstr "Wanneer de plug-in uit het scherm ‘Plug-ins’ wordt verwijderd, moeten ook de instellingen, accountvergrendelingen, vertrouwde apparaten, gebeurtenislogboeken en gegevens over de laatste aanmeldingen worden verwijderd. Bij het deactiveren van de plug-in worden instellingen of gebruikersgegevens nooit verwijderd."
+
+#: views/verification-page.php:31
+#: views/verification-page.php:60
+msgid "Account Verification Required"
+msgstr "Accountverificatie vereist"
+
+#: views/verification-page.php:63
+msgid "Please enter the verification code sent to your email."
+msgstr "Voer de verificatiecode in die naar je e-mailadres is verzonden."
+
+#: views/verification-page.php:69
+msgid "Verification Code:"
+msgstr "Verificatiecode:"
+
+#. translators: %d: number of days
+#: views/verification-page.php:80
+#, php-format
+msgid "Trust this device for %d day"
+msgid_plural "Trust this device for %d days"
+msgstr[0] "Vertrouw dit apparaat %d dag"
+msgstr[1] "Vertrouw dit apparaat %d dagen"
+
+#: views/verification-page.php:87
+msgctxt "verb; submit button label"
+msgid "Verify"
+msgstr "Controleren"
+
+#: views/verification-page.php:96
+msgid "Resend Code"
+msgstr "Code opnieuw verzenden"

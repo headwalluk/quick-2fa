@@ -6,12 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.10.0] — 2026-12-21
+
 ### Added
 
 - **A Settings link on the Plugins screen.** Quick 2FA's row now links straight to its settings page, ahead of Deactivate, for users who can manage options.
 
 ### Fixed
 
+- **Account locks apply while 2FA is disabled.** With the mode set to Disabled, a locked account's open session kept its admin access, although new logins were refused. It is now logged out at its next admin page load, as in the other modes. Disabled still turns off verification and the password reminder.
+- **The settings page accepts every value the plugin does.** Since 1.3.0 the Code Length field stopped at 8 digits and the Reminder Period field started at 30 days, while the plugin accepts 4–10 digits and 1–365 days, so the browser refused values WP-CLI could set. Every numeric field's limits and help text now come from the same constants as the validation.
+- **Documentation corrected throughout `docs/`**, after an audit against the code: the abilities' refusal codes over REST and from PHP, how filter results are read as booleans, when the lock and unlock actions fire, what deactivation clears, what the event log stores, the Resend Code button, and a broken link. The script and style handles and the login page URLs are now listed as public contracts, and the configuration guide gives each numeric setting's range.
 - **"View details" always has a description.** For a GitHub release with no release notes, the updater gave WordPress no sections at all, so the dialog was blank and logged PHP warnings. The changelog tab still appears only when there are notes.
 
 ## [1.9.2] — 2026-12-01

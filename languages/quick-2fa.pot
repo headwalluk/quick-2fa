@@ -2,40 +2,40 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Quick 2FA 1.9.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quick-2fa\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T12:28:53+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-21T06:57:45+00:00\n"
+"Project-Id-Version: Quick 2FA 1.10.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quick-2fa\n"
 "X-Domain: quick-2fa\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:3
 msgid "Quick 2FA"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:4
 msgid "https://headwall-hosting.com/plugins/quick-2fa/"
 msgstr ""
 
 #. Description of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:5
 msgid "Lightweight email-based two-factor authentication for WordPress admin access."
 msgstr ""
 
 #. Author of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:9
 msgid "Paul Faulkner"
 msgstr ""
 
 #. Author URI of the plugin
-#: quick-2fa.php
+#: quick-2fa.php:10
 msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr ""
 
@@ -225,63 +225,63 @@ msgstr[1] ""
 msgid "That password is too long. Please choose a shorter one."
 msgstr ""
 
-#: includes/class-plugin.php:372
+#: includes/class-plugin.php:373
 msgid "Your account has been locked. Please contact your site administrator."
 msgstr ""
 
 #. translators: %s: Time remaining until unlock
-#: includes/class-plugin.php:376
+#: includes/class-plugin.php:377
 #, php-format
 msgid "Your account has been locked. Please try again in %s."
 msgstr ""
 
-#: includes/class-plugin.php:404
-#: includes/class-plugin.php:707
+#: includes/class-plugin.php:406
+#: includes/class-plugin.php:711
 msgid "Account Locked"
 msgstr ""
 
-#: includes/class-plugin.php:560
+#: includes/class-plugin.php:564
 msgid "Invalid action"
 msgstr ""
 
-#: includes/class-plugin.php:560
-#: includes/class-plugin.php:610
-#: includes/class-plugin.php:693
+#: includes/class-plugin.php:564
+#: includes/class-plugin.php:614
+#: includes/class-plugin.php:697
 msgctxt "error page title"
 msgid "Error"
 msgstr ""
 
-#: includes/class-plugin.php:609
-#: includes/class-plugin.php:692
+#: includes/class-plugin.php:613
+#: includes/class-plugin.php:696
 msgid "Your user account could not be loaded. Please sign in again."
 msgstr ""
 
-#: includes/class-plugin.php:620
-#: includes/class-plugin.php:642
-#: includes/class-plugin.php:729
-#: includes/class-plugin.php:742
+#: includes/class-plugin.php:624
+#: includes/class-plugin.php:646
+#: includes/class-plugin.php:733
+#: includes/class-plugin.php:746
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/class-plugin.php:625
+#: includes/class-plugin.php:629
 msgid "Please enter the verification code."
 msgstr ""
 
-#: includes/class-plugin.php:649
+#: includes/class-plugin.php:653
 msgid "A new verification code has been sent to your email."
 msgstr ""
 
 #. translators: %s is the plugin name, Quick 2FA
-#: includes/class-plugin.php:773
+#: includes/class-plugin.php:777
 #, php-format
 msgid "%s is currently disabled."
 msgstr ""
 
-#: includes/class-plugin.php:774
+#: includes/class-plugin.php:778
 msgid "Your admin area is not protected by two-factor authentication."
 msgstr ""
 
-#: includes/class-plugin.php:776
+#: includes/class-plugin.php:780
 msgid "Enable 2FA"
 msgstr ""
 
@@ -291,7 +291,12 @@ msgstr ""
 msgid "%s Settings"
 msgstr ""
 
-#: includes/class-settings.php:612
+#: includes/class-settings.php:447
+msgctxt "plugin action link"
+msgid "Settings"
+msgstr ""
+
+#: includes/class-settings.php:635
 msgid "Select roles..."
 msgstr ""
 
@@ -574,200 +579,214 @@ msgstr ""
 msgid "Revoking devices will require re-verification from those devices on the next login."
 msgstr ""
 
-#: views/settings-page.php:58
 #: views/settings-page.php:59
+#: views/settings-page.php:60
 msgid "2FA Mode"
 msgstr ""
 
-#: views/settings-page.php:66
+#: views/settings-page.php:67
 msgctxt "2FA mode option label"
 msgid "Disabled"
 msgstr ""
 
-#: views/settings-page.php:67
+#: views/settings-page.php:68
 msgid "Two-factor authentication is disabled. Not recommended for production sites."
 msgstr ""
 
-#: views/settings-page.php:75
+#: views/settings-page.php:76
 msgid "Enabled for all users"
 msgstr ""
 
-#: views/settings-page.php:76
+#: views/settings-page.php:77
 msgid "All users, including subscribers, will be required to verify their identity."
 msgstr ""
 
-#: views/settings-page.php:84
+#: views/settings-page.php:85
 msgid "Enabled for specific roles"
 msgstr ""
 
-#: views/settings-page.php:85
+#: views/settings-page.php:86
 msgid "Only users with selected roles will be required to verify their identity."
 msgstr ""
 
-#: views/settings-page.php:93
+#: views/settings-page.php:94
 msgid "Protected Roles"
 msgstr ""
 
-#: views/settings-page.php:112
+#: views/settings-page.php:113
 msgid "Select which user roles require two-factor authentication."
 msgstr ""
 
-#: views/settings-page.php:117
+#: views/settings-page.php:118
 msgid "Verification Period"
 msgstr ""
 
-#: views/settings-page.php:120
-#: views/settings-page.php:147
-#: views/settings-page.php:210
-#: views/settings-page.php:219
+#: views/settings-page.php:123
+#: views/settings-page.php:177
+#: views/settings-page.php:258
+#: views/settings-page.php:276
 msgctxt "unit suffix after a number input"
 msgid "days"
 msgstr ""
 
-#: views/settings-page.php:121
-msgid "How long a verification trusts the device when \"Trust this device\" is left unticked (1-365 days). Not used when trusted devices are disabled."
+#. translators: %1$d and %2$d are the shortest and longest period in days
+#: views/settings-page.php:127
+#, php-format
+msgid "How long a verification trusts the device when \"Trust this device\" is left unticked (%1$d-%2$d days). Not used when trusted devices are disabled."
 msgstr ""
 
-#: views/settings-page.php:126
+#: views/settings-page.php:136
 msgid "Code Length"
 msgstr ""
 
-#: views/settings-page.php:129
+#: views/settings-page.php:141
 msgctxt "unit suffix after a number input"
 msgid "digits"
 msgstr ""
 
-#: views/settings-page.php:130
-msgid "Length of the verification code (4-8 digits)."
+#. translators: %1$d and %2$d are the shortest and longest code length in digits
+#: views/settings-page.php:145
+#, php-format
+msgid "Length of the verification code (%1$d-%2$d digits)."
 msgstr ""
 
-#: views/settings-page.php:135
+#: views/settings-page.php:154
 msgid "Code Expiry"
 msgstr ""
 
-#: views/settings-page.php:138
-#: views/settings-page.php:156
+#: views/settings-page.php:159
+#: views/settings-page.php:195
 msgctxt "unit suffix after a number input"
 msgid "minutes"
 msgstr ""
 
-#: views/settings-page.php:139
-msgid "How long verification codes remain valid (5-60 minutes)."
+#. translators: %1$d and %2$d are the shortest and longest expiry in minutes
+#: views/settings-page.php:163
+#, php-format
+msgid "How long verification codes remain valid (%1$d-%2$d minutes)."
 msgstr ""
 
-#: views/settings-page.php:144
+#: views/settings-page.php:172
 msgid "Trust Device Duration"
 msgstr ""
 
-#: views/settings-page.php:148
-msgid "How long a trusted device remains trusted before requiring 2FA again (1-365 days)."
+#. translators: %1$d and %2$d are the shortest and longest duration in days
+#: views/settings-page.php:181
+#, php-format
+msgid "How long a trusted device remains trusted before requiring 2FA again (%1$d-%2$d days)."
 msgstr ""
 
-#: views/settings-page.php:153
+#: views/settings-page.php:190
 msgid "Auto-Lock Duration"
 msgstr ""
 
-#: views/settings-page.php:157
-msgid "Duration to lock accounts after too many failed verification attempts (1-1440 minutes = 1 minute to 24 hours)."
+#. translators: %1$d and %2$d are the shortest and longest duration in minutes
+#: views/settings-page.php:199
+#, php-format
+msgid "Duration to lock accounts after too many failed verification attempts (%1$d-%2$d minutes)."
 msgstr ""
 
-#: views/settings-page.php:163
+#: views/settings-page.php:209
 msgid "Email Settings"
 msgstr ""
 
-#: views/settings-page.php:168
+#: views/settings-page.php:214
 msgid "From Name"
 msgstr ""
 
-#: views/settings-page.php:171
+#: views/settings-page.php:217
 msgid "The name that appears in the \"From\" field of verification emails."
 msgstr ""
 
-#: views/settings-page.php:176
+#: views/settings-page.php:222
 msgid "From Address"
 msgstr ""
 
-#: views/settings-page.php:179
+#: views/settings-page.php:225
 msgid "The email address that appears in the \"From\" field of verification emails."
 msgstr ""
 
-#: views/settings-page.php:184
+#: views/settings-page.php:230
 msgid "Email Subject"
 msgstr ""
 
-#: views/settings-page.php:187
+#: views/settings-page.php:233
 msgid "Subject line for verification emails."
 msgstr ""
 
-#: views/settings-page.php:193
+#: views/settings-page.php:239
 msgid "Password Reminder Settings"
 msgstr ""
 
-#: views/settings-page.php:198
+#: views/settings-page.php:244
 msgid "Password Reminders"
 msgstr ""
 
-#: views/settings-page.php:201
+#: views/settings-page.php:247
 msgid "Enable password change reminders"
 msgstr ""
 
-#: views/settings-page.php:202
+#: views/settings-page.php:248
 msgid "Periodically remind users to update their passwords."
 msgstr ""
 
-#: views/settings-page.php:207
+#: views/settings-page.php:253
 msgid "Reminder Period"
 msgstr ""
 
-#: views/settings-page.php:211
-msgid "Remind users to change their password after this many days (30-365 days)."
+#. translators: %1$d and %2$d are the shortest and longest period in days
+#: views/settings-page.php:262
+#, php-format
+msgid "Remind users to change their password after this many days (%1$d-%2$d days)."
 msgstr ""
 
-#: views/settings-page.php:216
+#: views/settings-page.php:271
 msgid "Reminder Cooldown"
 msgstr ""
 
-#: views/settings-page.php:220
-msgid "Wait this many days before showing the reminder again if dismissed (1-90 days)."
+#. translators: %1$d and %2$d are the shortest and longest cooldown in days
+#: views/settings-page.php:280
+#, php-format
+msgid "Wait this many days before showing the reminder again if dismissed (%1$d-%2$d days)."
 msgstr ""
 
-#: views/settings-page.php:226
+#: views/settings-page.php:290
 msgctxt "settings section heading; AI software assistants"
 msgid "AI Agents"
 msgstr ""
 
-#: views/settings-page.php:231
+#: views/settings-page.php:295
 msgctxt "settings field label; the WordPress Abilities API feature"
 msgid "Abilities API"
 msgstr ""
 
-#: views/settings-page.php:234
+#: views/settings-page.php:298
 msgid "Let AI agents query account security"
 msgstr ""
 
-#: views/settings-page.php:235
+#: views/settings-page.php:299
 msgid "Lets an administrator's AI agent ask when users last changed their password, logged in or verified, whether accounts are locked, and for recent security events. Read-only: an agent can never lock, unlock or change anything through Quick 2FA. IP addresses and email addresses are never returned."
 msgstr ""
 
-#: views/settings-page.php:236
+#: views/settings-page.php:300
 msgid "Needs WordPress 6.9 or later; this site's WordPress has no Abilities API."
 msgstr ""
 
-#: views/settings-page.php:242
+#: views/settings-page.php:306
 msgctxt "settings section heading"
 msgid "Uninstall"
 msgstr ""
 
-#: views/settings-page.php:247
+#: views/settings-page.php:311
 msgid "Plugin Data"
 msgstr ""
 
-#: views/settings-page.php:250
+#: views/settings-page.php:314
 msgid "Delete all plugin data when uninstalled"
 msgstr ""
 
-#: views/settings-page.php:251
-msgid "When the plugin is deleted from the Plugins screen, also delete its settings, account locks, trusted devices, event logs and last-login records. Deactivating the plugin never deletes anything."
+#: views/settings-page.php:315
+msgid "When the plugin is deleted from the Plugins screen, also delete its settings, account locks, trusted devices, event logs and last-login records. Deactivating the plugin never deletes settings or user data."
 msgstr ""
 
 #: views/verification-page.php:31
