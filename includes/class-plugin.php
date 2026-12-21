@@ -383,6 +383,25 @@ class Plugin {
 	}
 
 	/**
+	 * Log a locked account out and end the request; do nothing for any other account.
+	 *
+	 * @since 1.10.0
+	 * @param int $user_id The logged-in user.
+	 */
+	private function refuse_locked_account( int $user_id ): void {
+		$security = new Account_Security_Handler( $user_id );
+
+		if ( $security->is_locked() ) {
+			wp_logout();
+			wp_die(
+				esc_html( $this->get_lockout_message( $user_id, $security ) ),
+				esc_html__( 'Account Locked', 'quick-2fa' ),
+				array( 'response' => 403 )
+			);
+		}
+	}
+
+	/**
 	 * Enforce locks, then 2FA and the password reminder, on admin access.
 	 *
 	 * @since 1.0.0
@@ -397,16 +416,7 @@ class Plugin {
 		$user_id = get_current_user_id();
 
 		if ( $user_id ) {
-			$security = new Account_Security_Handler( $user_id );
-
-			if ( $security->is_locked() ) {
-				wp_logout();
-				wp_die(
-					esc_html( $this->get_lockout_message( $user_id, $security ) ),
-					esc_html__( 'Account Locked', 'quick-2fa' ),
-					array( 'response' => 403 )
-				);
-			}
+			$this->refuse_locked_account( $user_id );
 		}
 
 		// Both redirect helpers exit(), so at most one of these runs and nothing
@@ -545,6 +555,15 @@ class Plugin {
 
 		if ( ! is_user_logged_in() ) {
 			wp_safe_redirect( wp_login_url() );
+			exit();
+		}
+
+		// admin_init doesn't fire on wp-login.php, so these pages apply the lock and the mode themselves.
+		$user_id = get_current_user_id();
+		$this->refuse_locked_account( $user_id );
+
+		if ( MODE_DISABLED === $this->get_settings()->get_string( OPTION_MODE ) ) {
+			wp_safe_redirect( get_return_url( $user_id ) );
 			exit();
 		}
 
@@ -699,26 +718,18 @@ class Plugin {
 			);
 		}
 
-		$security = new Account_Security_Handler( $user_id );
-		$handler  = new Password_Reminder_Handler( $user_id );
+		$handler = new Password_Reminder_Handler( $user_id );
 
-		// This page is a step after verification: it applies the admin gate itself,
-		// since admin_init doesn't fire on wp-login.php.
-		if ( $security->is_locked() ) {
-			wp_logout();
-			wp_die(
-				esc_html( $this->get_lockout_message( $user_id, $security ) ),
-				esc_html__( 'Account Locked', 'quick-2fa' ),
-				array( 'response' => 403 )
-			);
-		} elseif ( $this->user_needs_verification() ) {
+		// This page is a step after verification, so it applies the 2FA check itself.
+		// handle_login_actions() has already applied the lock and the mode.
+		if ( $this->user_needs_verification() ) {
 			wp_safe_redirect( get_verify_url() );
 			exit();
 		} elseif ( ! $handler->needs_reminder() ) {
 			wp_safe_redirect( get_return_url( $user_id ) );
 			exit();
 		} else {
-			// Verified, unlocked and due a reminder; render the page.
+			// Verified and due a reminder; render the page.
 		}
 
 		$days_since     = $handler->get_password_age();
