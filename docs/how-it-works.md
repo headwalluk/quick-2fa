@@ -39,12 +39,12 @@ admin_init (priority 1)
 
 When the user lands on `wp-login.php?q2fa=verify`:
 
-1. `login_init` fires → `Plugin::handle_login_actions()` renders the verification template
+1. `login_init` fires → `Plugin::handle_login_actions()` refuses a locked account, sends the user to the admin area if the mode is Disabled, and otherwise renders the verification template
 2. If the user has no valid code yet, one is generated with `random_int()`, hashed with `wp_hash_password()` and stored in user meta. A reload reuses the existing code instead of sending another
 3. The plain code is emailed to the user via `wp_mail()`
 4. User submits the code → `Verification_Code_Handler::verify()` checks against the stored hash
 5. On success → the current login session is marked as verified → if trusted devices are enabled, the device-trust cookie is set (see [trusted devices](trusted-devices.md)) → the return URL is read from its transient → redirect
-6. On the next admin page load, the password reminder check runs, and may redirect to `wp-login.php?q2fa=password`. That page makes the admin checks itself: a locked account is refused, a session that hasn't verified is sent to the code page, and a user with no reminder due is sent back
+6. On the next admin page load, the password reminder check runs, and may redirect to `wp-login.php?q2fa=password`. That page makes the same checks first: a locked account is refused, a Disabled mode sends the user to the admin area, a session that hasn't verified is sent to the code page, and a user with no reminder due is sent back
 
 ## What gets protected
 

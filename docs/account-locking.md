@@ -14,7 +14,7 @@ Reaching the verification page takes the account's password, so an automatic loc
 While an account is locked:
 
 - It can't log in. The login form shows how long an automatic lock has left, or for a manual lock, asks the user to contact the site administrator
-- Any of its sessions that loads an admin page is logged out
+- Any of its sessions that loads an admin page, or one of Quick 2FA's own pages, is logged out. This applies in every [mode](configuration.md#2fa-mode), Disabled included
 - An `account_locked` event is recorded in its [event log](#event-logging)
 
 ## Manual lockout (admin action)
@@ -26,7 +26,7 @@ Anyone who can edit users can lock or unlock an account:
 
 A manual lock ends all of the account's sessions straight away. If the lock can't be saved or a session is still live afterwards, the Users screen and WP-CLI say which, and WP-CLI exits with an error. It is effectively **permanent**: it is set to expire 200 years ahead, and it lasts until someone unlocks the account. A lock never shortens one already in place, so wrong codes entered against a manually locked account can't turn the manual lock into an automatic one. The **Lock Status** column on the Users screen shows "Locked out until …" for an automatic lock and "Locked out (manual)" for a manual one. The column sorts, and the Users screen has **Locked Out** and **Not Locked Out** views.
 
-Unlocking by hand, from either place, also resets the account's failed-attempt count, because someone is deliberately restoring access. A timed lock that simply runs out leaves the count where it was, so an attacker who waits out the lock gets no fresh set of guesses against the same code. Sending a new code resets the count.
+Unlocking by hand, from either place, also resets the account's failed-attempt count, because someone is deliberately restoring access. An automatic lock also retires the code that was being guessed, so an attacker who waits out the lock gets no more guesses against it. Once the lock ends, the verification page sends a new code, within the [sending limit](#rate-limit-on-sending-codes), and that resets the count.
 
 The admin UI won't let you lock your own account, as a guardrail against self-lockout. WP-CLI runs as no particular user, so it has no such guard: `wp quick-2fa lock` will lock whichever account you name, including your own.
 

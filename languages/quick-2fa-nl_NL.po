@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T06:58:18+00:00\n"
+"PO-Revision-Date: 2026-12-21T07:13:22+00:00\n"
 "POT-Creation-Date: 2026-06-21T14:16:24+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Quick 2FA 1.2.0\n"
@@ -157,47 +157,47 @@ msgstr "Voer de tweefactorauthenticatie uit voordat je Quick 2FA raadpleegt."
 msgid "More than %d users match. Narrow the query with roles."
 msgstr "Er zijn meer dan %d gebruikers gevonden. Verfijn de zoekopdracht met rollen."
 
-#: includes/class-abilities.php:586
+#: includes/class-abilities.php:578
 msgid "No user matches that ID, login name or email address."
 msgstr "Er is geen gebruiker die overeenkomt met die ID, die gebruikersnaam of dat e-mailadres."
 
-#: includes/class-abilities.php:663
+#: includes/class-abilities.php:655
 msgid "Whether this user must pass two-factor verification to reach the admin area."
 msgstr "Of deze gebruiker een tweefactorauthenticatie moet doorlopen om toegang te krijgen tot het beheerdersgedeelte."
 
-#: includes/class-abilities.php:667
+#: includes/class-abilities.php:659
 msgid "When the password was last changed, or null if no change has been recorded since Quick 2FA was installed."
 msgstr "Wanneer het wachtwoord voor het laatst is gewijzigd, of null als er sinds de installatie van Quick 2FA geen wijziging is geregistreerd."
 
-#: includes/class-abilities.php:671
+#: includes/class-abilities.php:663
 msgid "Days since the last recorded change, or since registration if none is recorded."
 msgstr "Aantal dagen sinds de laatste geregistreerde wijziging, of sinds de registratie indien er geen wijziging is geregistreerd."
 
-#: includes/class-abilities.php:676
+#: includes/class-abilities.php:668
 msgid "The last recorded login, or null if none has been recorded; see last_login_recorded_since in the configuration."
 msgstr "De laatst geregistreerde aanmelding, of null als er geen is geregistreerd; zie last_login_recorded_since in de configuratie."
 
-#: includes/class-abilities.php:682
+#: includes/class-abilities.php:674
 msgid "Whether the lock lasts until an administrator removes it."
 msgstr "Of het slot blijft bestaan totdat een beheerder het verwijdert."
 
-#: includes/class-abilities.php:704
+#: includes/class-abilities.php:696
 msgid "Who must use two-factor authentication: every user, the protected roles only, or nobody."
 msgstr "Wie moet tweefactorauthenticatie gebruiken: elke gebruiker, alleen de beveiligde rollen of niemand?"
 
-#: includes/class-abilities.php:709
+#: includes/class-abilities.php:701
 msgid "The roles that must use two-factor authentication when the mode is \"roles\"."
 msgstr "De rollen waarvoor tweefactorauthenticatie vereist is wanneer de modus „rollen” is ingesteld."
 
-#: includes/class-abilities.php:722
+#: includes/class-abilities.php:714
 msgid "When Quick 2FA began recording logins; earlier logins are unknown."
 msgstr "Toen Quick 2FA begon met het registreren van aanmeldingen; eerdere aanmeldingen zijn onbekend."
 
-#: includes/class-abilities.php:754
+#: includes/class-abilities.php:746
 msgid "Event context: source, reason, attempts, success, device_count, locked_until, actor_user_id. Only the fields the event recorded."
 msgstr "Context van de gebeurtenis: bron, reden, pogingen, succes, aantal apparaten, vergrendeld tot, gebruikers-ID van de actor. Alleen de velden die bij de gebeurtenis zijn geregistreerd."
 
-#: includes/class-abilities.php:758
+#: includes/class-abilities.php:750
 msgid "Reserved for non-identifying IP metadata such as country; always null in this version."
 msgstr "Voorbehouden voor niet-identificeerbare IP-metadata, zoals het land; in deze versie altijd null."
 
@@ -235,53 +235,52 @@ msgstr "Uw account is geblokkeerd. Neem contact op met de beheerder van de site.
 msgid "Your account has been locked. Please try again in %s."
 msgstr "Je account is geblokkeerd. Probeer het over %s nog eens."
 
-#: includes/class-plugin.php:406
-#: includes/class-plugin.php:711
+#: includes/class-plugin.php:398
 msgid "Account Locked"
 msgstr "Account geblokkeerd"
 
-#: includes/class-plugin.php:564
+#: includes/class-plugin.php:583
 msgid "Invalid action"
 msgstr "Ongeldige actie"
 
-#: includes/class-plugin.php:564
-#: includes/class-plugin.php:614
-#: includes/class-plugin.php:697
+#: includes/class-plugin.php:583
+#: includes/class-plugin.php:633
+#: includes/class-plugin.php:716
 msgctxt "error page title"
 msgid "Error"
 msgstr "Fout"
 
-#: includes/class-plugin.php:613
-#: includes/class-plugin.php:696
+#: includes/class-plugin.php:632
+#: includes/class-plugin.php:715
 msgid "Your user account could not be loaded. Please sign in again."
 msgstr "Uw gebruikersaccount kon niet worden geladen. Log alstublieft opnieuw in."
 
-#: includes/class-plugin.php:624
-#: includes/class-plugin.php:646
-#: includes/class-plugin.php:733
-#: includes/class-plugin.php:746
+#: includes/class-plugin.php:643
+#: includes/class-plugin.php:665
+#: includes/class-plugin.php:744
+#: includes/class-plugin.php:757
 msgid "Security check failed. Please try again."
 msgstr "De veiligheidscontrole is mislukt. Probeer het nog eens."
 
-#: includes/class-plugin.php:629
+#: includes/class-plugin.php:648
 msgid "Please enter the verification code."
 msgstr "Voer de verificatiecode in."
 
-#: includes/class-plugin.php:653
+#: includes/class-plugin.php:672
 msgid "A new verification code has been sent to your email."
 msgstr "Er is een nieuwe verificatiecode naar je e-mailadres verzonden."
 
 #. translators: %s is the plugin name, Quick 2FA
-#: includes/class-plugin.php:777
+#: includes/class-plugin.php:788
 #, php-format
 msgid "%s is currently disabled."
 msgstr "%s is momenteel uitgeschakeld."
 
-#: includes/class-plugin.php:778
+#: includes/class-plugin.php:789
 msgid "Your admin area is not protected by two-factor authentication."
 msgstr "Uw beheerdersgedeelte is niet beveiligd met tweefactorauthenticatie."
 
-#: includes/class-plugin.php:780
+#: includes/class-plugin.php:791
 msgid "Enable 2FA"
 msgstr "2FA inschakelen"
 
@@ -430,25 +429,25 @@ msgstr[1] "Er zijn te veel verificatiecodes aangevraagd. Wacht %d minuten voorda
 msgid "User not found."
 msgstr "Gebruiker niet gevonden."
 
-#: includes/class-verification-code-handler.php:258
+#: includes/class-verification-code-handler.php:264
 msgid "Too many failed verification attempts. Your account has been temporarily locked for security."
 msgstr "Er zijn te veel mislukte verificatiepogingen gedaan. Je account is om veiligheidsredenen tijdelijk geblokkeerd."
 
 #. translators: %d: number of minutes until unlock
-#: includes/class-verification-code-handler.php:283
+#: includes/class-verification-code-handler.php:289
 #, php-format
 msgid "Your account has been temporarily locked due to too many failed attempts. Please try again in %d minute."
 msgid_plural "Your account has been temporarily locked due to too many failed attempts. Please try again in %d minutes."
 msgstr[0] "Uw account is tijdelijk geblokkeerd vanwege te veel mislukte pogingen. Probeer het over %d minuut opnieuw."
 msgstr[1] "Uw account is tijdelijk geblokkeerd vanwege te veel mislukte pogingen. Probeer het over %d minuten opnieuw."
 
-#: includes/class-verification-code-handler.php:297
-#: includes/class-verification-code-handler.php:356
+#: includes/class-verification-code-handler.php:303
+#: includes/class-verification-code-handler.php:362
 msgid "No verification code found. Please request a new code."
 msgstr "Er is geen verificatiecode gevonden. Vraag een nieuwe code aan."
 
 #. translators: %d: number of minutes until expiry
-#: includes/class-verification-code-handler.php:309
+#: includes/class-verification-code-handler.php:315
 #, php-format
 msgid "Your verification code has expired. Codes are valid for %d minute. Please request a new code."
 msgid_plural "Your verification code has expired. Codes are valid for %d minutes. Please request a new code."
@@ -456,7 +455,7 @@ msgstr[0] "Uw verificatiecode is verlopen. Codes zijn %d minuut geldig. Vraag ee
 msgstr[1] "Uw verificatiecode is verlopen. Codes zijn %d minuten geldig. Vraag een nieuwe code aan."
 
 #. translators: %d: number of attempts remaining
-#: includes/class-verification-code-handler.php:347
+#: includes/class-verification-code-handler.php:353
 #, php-format
 msgid "Invalid verification code. You have %d attempt remaining."
 msgid_plural "Invalid verification code. You have %d attempts remaining."

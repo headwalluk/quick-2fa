@@ -51,7 +51,7 @@ wp quick-2fa unlock-all --dry-run    # list the IDs it would unlock
 
 ### `status <user> [--format=table|json|yaml]`
 
-Show a user's login, email, lock state, last verification time, failed attempt count and trusted device count.
+Show a user's login, email, lock state, last verification time, failed attempt count and trusted device count (unexpired devices only).
 
 ```bash
 wp quick-2fa status admin
@@ -71,7 +71,7 @@ wp quick-2fa list-locked --format=csv > locked.csv
 
 ### `clear-devices <user> [--dry-run]`
 
-Remove all trusted device tokens for a user. They'll need to verify on every device on their next login.
+Remove all trusted device tokens for a user, expired ones included. They'll need to verify on every device on their next login.
 
 ```bash
 wp quick-2fa clear-devices admin
