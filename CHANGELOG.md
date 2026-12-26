@@ -388,4 +388,4 @@ Maintenance release. No functional code changes.
 
 Initial public release. Distributed via GitHub releases with in-plugin auto-updates from [`headwalluk/quick-2fa`](https://github.com/headwalluk/quick-2fa).
 
-See [`docs/`](https://github.com/headwalluk/quick-2fa/tree/master/docs) for the full feature documentation.
+See [`docs/`](https://github.com/headwalluk/quick-2fa/tree/main/docs) for the full feature documentation.

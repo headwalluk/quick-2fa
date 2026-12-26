@@ -13,7 +13,7 @@ namespace Quick_2FA;
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
-$quick2fa_docs_url = 'https://github.com/' . UPDATER_GITHUB_REPO . '/tree/master/docs';
+$quick2fa_docs_url = 'https://github.com/' . UPDATER_GITHUB_REPO . '/tree/main/docs';
 
 printf(
 	'<p>%s</p>',
